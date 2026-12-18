@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeenaTech</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #0B0C0F;
+    --bg-soft: #111318;
+    --surface: #16181F;
+    --line: #23262F;
+    --ink: #F4F4F6;
+    --ink-soft: #9498A3;
+    --ink-faint: #4E525E;
+    --accent: #6C7CFF;
+    --accent-2: #4EE6C4;
+    --coral: #FF7A59;
+    --pink: #FF6FA5;
+    --yellow: #FFD166;
+    --panel: #1D1B3A;
+    --panel-2: #262149;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Instrument Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 32px; position:relative; }
+  section{ padding:160px 0; }
+  @media (max-width:640px){ section{ padding:96px 0; } .wrap{ padding:0 22px; } }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,.8,.24,1), transform .9s cubic-bezier(.16,.8,.24,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.08s; }
+  .reveal-delay-2{ transition-delay:.16s; }
+  .reveal-delay-3{ transition-delay:.24s; }
+
+  /* NAV */
+  nav{
+    position:fixed; top:22px; left:50%; transform:translateX(-50%); z-index:100;
+    background:rgba(20,20,28,0.65); backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:100px; padding:12px 22px;
+    transition:background .4s ease, padding .4s ease, top .4s ease;
+  }
+  nav.scrolled{ top:14px; background:rgba(11,12,15,0.85); }
+  nav .wrap{ display:flex; align-items:center; justify-content:center; padding:0; max-width:none; }
+
+  .logo{ display:flex; align-items:center; gap:11px; transition:transform .3s cubic-bezier(.16,.8,.24,1); }
+  .logo:hover{ transform:scale(1.05); }
+  .logo-mark{ width:30px; height:30px; flex-shrink:0; }
+  .logo-word{
+    font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--ink);
+  }
+  .logo-word b{ font-weight:700; }
+
+  .nav-cta{
+    border:1px solid var(--line); padding:10px 20px; border-radius:100px;
+    font-size:13.5px; font-weight:500; letter-spacing:0.01em;
+    transition:border-color .2s, background .2s;
+  }
+  .nav-cta:hover{ border-color:var(--accent); background:rgba(108,124,255,0.08); }
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:120px; padding-bottom:60px;
+  }
+
+  .hero-card{
+    margin:20px; border-radius:32px; overflow:hidden; position:relative;
+    min-height:88vh; display:flex; align-items:center; justify-content:center;
+    background:var(--panel);
+  }
+  @media (max-width:640px){ .hero-card{ margin:10px; border-radius:22px; min-height:82vh; } }
+
+  h1.hero-h{
+    line-height:0.98; letter-spacing:-0.02em; margin-bottom:28px; text-align:center;
+  }
+  h1.hero-h .light{
+    font-weight:500; color:#F4F4F6; display:block;
+    font-size:44px; margin-bottom:6px; text-shadow:0 2px 24px rgba(0,0,0,0.35);
+  }
+  h1.hero-h .bold{
+    font-family:'Instrument Serif', serif; font-style:italic; font-weight:400;
+    display:block; font-size:96px; color:#FFFFFF;
+    text-shadow:0 4px 30px rgba(0,0,0,0.4);
+  }
+  @media (max-width:900px){
+    h1.hero-h .light{ font-size:30px; }
+    h1.hero-h .bold{ font-size:58px; }
+  }
+  @media (max-width:520px){
+    h1.hero-h .light{ font-size:24px; }
+    h1.hero-h .bold{ font-size:42px; }
+  }
+
+  .hero-sub{
+    font-size:17px; color:rgba(244,244,246,0.85); max-width:440px; font-weight:400;
+    line-height:1.7; margin:0 auto; text-align:center; text-shadow:0 2px 16px rgba(0,0,0,0.3);
+  }
+
+  .btn-hero{
+    display:inline-flex; align-items:center; gap:10px;
+    background:#FFFFFF; color:#15131F; padding:16px 30px; border-radius:100px;
+    font-size:15px; font-weight:600; margin-top:36px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-hero:hover{ transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(0,0,0,0.4); }
+  .btn-hero:active{ transform:scale(0.96); }
+
+  /* SECTION HEADERS */
+  .section-label{
+    font-family:'JetBrains Mono'; font-size:12.5px; font-weight:500;
+    display:inline-block; padding:7px 14px; border-radius:100px;
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:22px;
+  }
+  .section-label.label-violet{ color:var(--accent); background:rgba(108,124,255,0.12); }
+  .section-label.label-cyan{ color:var(--accent-2); background:rgba(78,230,196,0.12); }
+  .section-label.label-coral{ color:var(--coral); background:rgba(255,122,89,0.12); }
+  .section-label.label-pink{ color:var(--pink); background:rgba(255,111,165,0.12); }
+
+  .highlight{
+    background-image:linear-gradient(120deg, var(--hl-color, var(--coral)) 0%, var(--hl-color, var(--coral)) 100%);
+    background-repeat:no-repeat; background-size:0% 38%; background-position:0 85%;
+    padding:0 2px;
+    transition:background-size .7s cubic-bezier(.16,.8,.24,1) .25s;
+  }
+  .reveal.is-visible .highlight{ background-size:100% 38%; }
+
+  h2.section-h{ font-size:42px; font-weight:400; letter-spacing:-0.02em; max-width:680px; line-height:1.2; }
+  h2.section-h b{ font-weight:700; }
+  @media (max-width:640px){ h2.section-h{ font-size:30px; } }
+
+  /* NUMBERED LIST (How we build) */
+  .num-list{ margin-top:80px; }
+  .num-row{
+    display:grid; grid-template-columns:100px 1fr; gap:40px;
+    padding:44px 0; border-top:1px solid var(--line);
+    align-items:center;
+  }
+  .num-list .num-row:last-child{ border-bottom:1px solid var(--line); }
+  @media (max-width:640px){ .num-row{ grid-template-columns:56px 1fr; gap:20px; } }
+  .num-idx{
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:14px; font-weight:600; color:#0B0C0F;
+    background:linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+  .num-body h3{ font-size:23px; font-weight:600; letter-spacing:-0.01em; margin-bottom:10px; }
+  .num-body p{ font-size:15.5px; color:var(--ink-soft); font-weight:400; max-width:520px; line-height:1.7; }
+
+  /* SOLUTIONS */
+  .sol-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:22px; margin-top:70px; perspective:1000px; }
+  @media (max-width:980px){ .sol-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .sol-grid{ grid-template-columns:1fr; } }
+
+  .sol-card{
+    border-radius:20px; padding:40px; min-height:320px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    position:relative; overflow:hidden;
+    transition:transform .35s cubic-bezier(.16,.8,.24,1), border-color .35s ease;
+  }
+  .sol-card.live{
+    background:linear-gradient(155deg, #171A22 0%, #10121A 100%);
+    border:1px solid var(--line);
+    cursor:pointer;
+  }
+  .sol-card.live:hover{ border-color:var(--accent); }
+  .sol-card.live::before{
+    content:''; position:absolute; top:-40%; right:-20%; width:60%; height:140%;
+    background:radial-gradient(circle, rgba(108,124,255,0.16) 0%, transparent 70%);
+  }
+  .sol-card.live.tint-coral::before{
+    background:radial-gradient(circle, rgba(255,122,89,0.18) 0%, transparent 70%);
+  }
+  .sol-card.live.tint-coral:hover{ border-color:var(--coral); }
+  .sol-card.live.tint-yellow::before{
+    background:radial-gradient(circle, rgba(255,209,102,0.16) 0%, transparent 70%);
+  }
+  .sol-card.live.tint-yellow:hover{ border-color:var(--yellow); }
+
+  .sol-icon-badge{
+    width:48px; height:48px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:auto; position:relative; z-index:1;
+    background:linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+  .sol-icon-badge.coral{ background:linear-gradient(135deg, var(--coral) 0%, var(--pink) 100%); }
+  .sol-icon-badge.yellow{ background:linear-gradient(135deg, var(--yellow) 0%, var(--coral) 100%); }
+
+  .sol-tag{
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--accent-2);
+    display:flex; align-items:center; gap:8px; margin-top:24px;
+  }
+  .sol-tag.dev{ color:var(--ink-faint); }
+  .sol-tag .dot{ width:5px; height:5px; border-radius:50%; background:var(--accent-2); }
+  .sol-tag.dev .dot{ background:var(--ink-faint); }
+  .sol-card h3{ font-size:27px; font-weight:600; letter-spacing:-0.01em; margin-top:12px; margin-bottom:14px; position:relative; z-index:1; }
+  .sol-card p{ font-size:14.5px; color:var(--ink-soft); font-weight:400; max-width:340px; line-height:1.7; position:relative; z-index:1; }
+
+  .sol-card.soon{
+    border:1px dashed var(--line); background:transparent;
+    align-items:center; text-align:center; justify-content:center;
+  }
+  .sol-card.soon .plus{ font-size:26px; color:var(--ink-faint); margin-bottom:14px; font-family:'JetBrains Mono'; }
+  .sol-card.soon h3{ font-size:17px; font-weight:500; color:var(--ink-faint); margin:0; }
+
+  /* WHY */
+  .why-list{ margin-top:70px; display:flex; flex-direction:column; gap:0; }
+  .why-row{ display:grid; grid-template-columns:1fr 2fr; gap:40px; padding:34px 0; border-top:1px solid var(--line); }
+  .why-list .why-row:last-child{ border-bottom:1px solid var(--line); }
+  @media (max-width:700px){ .why-row{ grid-template-columns:1fr; gap:10px; } }
+  .why-row h4{ font-size:18px; font-weight:600; }
+  .why-row p{ font-size:15px; color:var(--ink-soft); font-weight:400; max-width:520px; }
+
+  /* CONTACT */
+  .contact-wrap{ text-align:center; }
+  h2.contact-h{ font-size:52px; font-weight:400; letter-spacing:-0.02em; margin-bottom:8px; }
+  h2.contact-h b{ font-weight:700; display:block; }
+  @media (max-width:640px){ h2.contact-h{ font-size:34px; } }
+  .contact-sub{ color:var(--ink-soft); font-weight:400; font-size:16px; margin:24px auto 44px; max-width:440px; }
+  .btn-email{
+    display:inline-flex; align-items:center; gap:12px;
+    background:linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
+    color:#0B0C0F; padding:18px 32px; border-radius:100px;
+    font-size:15px; font-weight:600; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-email:hover{ transform:translateY(-3px); box-shadow:0 12px 30px -10px rgba(108,124,255,0.5); }
+  .btn-email:active{ transform:scale(0.96); box-shadow:none; }
+
+  /* FUN FACT STRIP */
+  .fact-strip{
+    border-top:1px solid var(--line); padding:50px 0;
+    text-align:center;
+  }
+  .fact-label{
+    font-family:'JetBrains Mono'; font-size:12px; font-weight:500; color:var(--yellow);
+    background:rgba(255,209,102,0.12); display:inline-block; padding:6px 14px; border-radius:100px;
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:18px;
+  }
+  .fact-text{
+    font-size:15.5px; color:var(--ink-soft); max-width:520px; margin:0 auto;
+    line-height:1.7; font-weight:400;
+  }
+
+  /* SCROLL PROGRESS BAR */
+  .scroll-progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index:200; transition:width .05s linear;
+  }
+
+  /* STICKY LABEL GRID */
+  .sticky-grid{ display:grid; grid-template-columns:340px 1fr; gap:60px; align-items:start; }
+  .sticky-col{ position:sticky; top:140px; }
+  @media (max-width:900px){
+    .sticky-grid{ grid-template-columns:1fr; }
+    .sticky-col{ position:static; margin-bottom:20px; }
+  }
+
+  /* ACTIVE ROW SPOTLIGHT */
+  .num-row{ transition:background .5s ease, padding-left .5s ease; border-radius:12px; }
+  .num-row.active{ background:rgba(108,124,255,0.05); padding-left:20px; }
+  .num-idx{ transition:color .5s ease; }
+  .num-row.active .num-idx{ color:var(--accent-2); }
+  .why-row{ transition:background .5s ease, padding-left .5s ease; border-radius:12px; }
+  .why-row.active{ background:rgba(108,124,255,0.05); padding-left:20px; }
+  .why-row.active h4{ color:var(--accent-2); }
+
+  /* GRAIN TEXTURE OVERLAY */
+  body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:1;
+    opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* HERO CARD LAYERING */
+  .hero{ position:relative; }
+  .hero .wrap{ position:relative; z-index:3; }
+  .hero-illustration{ position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .hero-overlay{ position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(13,12,30,0.35) 0%, rgba(13,12,30,0.55) 55%, rgba(13,12,30,0.8) 100%);
+  }
+  .hero-spotlight{
+    position:absolute; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 70%);
+    pointer-events:none; z-index:2; transform:translate(-50%,-50%);
+    left:var(--mx, 50%); top:var(--my, 50%);
+    opacity:0; transition:opacity .4s ease;
+  }
+  .hero:hover .hero-spotlight{ opacity:1; }
+
+  /* alternating section tone for depth */
+  section#solutions, section#why{ background:var(--bg-soft); }
+
+  /* pulsing live indicator */
+  .sol-tag:not(.dev) .dot{ animation:livepulse 2s ease-in-out infinite; }
+  @keyframes livepulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(78,230,196,0.5); }
+    50%{ box-shadow:0 0 0 5px rgba(78,230,196,0); }
+  }
+
+  /* PAGE LOADER */
+  .page-loader{
+    position:fixed; inset:0; z-index:500; background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  .page-loader.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+  .loader-inner{ position:relative; width:76px; height:76px; display:flex; align-items:center; justify-content:center; }
+  .loader-ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:2px solid var(--line); border-top-color:var(--accent-2);
+    animation:loaderspin .85s linear infinite;
+  }
+  .loader-mark{ width:28px; height:28px; animation:loaderpulse 1.1s ease-in-out infinite; }
+  @keyframes loaderspin{ to{ transform:rotate(360deg); } }
+  @keyframes loaderpulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.55; transform:scale(0.88); } }
+
+  /* HERO ENTRANCE ON LOAD */
+  #hero-content .light, #hero-content .bold, #hero-content .hero-sub, #hero-content .btn-hero{
+    opacity:0; transform:translateY(24px);
+    transition:opacity 1s cubic-bezier(.16,.8,.24,1), transform 1s cubic-bezier(.16,.8,.24,1);
+  }
+  body.loaded #hero-content .light{ opacity:1; transform:translateY(0); transition-delay:.1s; }
+  body.loaded #hero-content .bold{ opacity:1; transform:translateY(0); transition-delay:.25s; }
+  body.loaded #hero-content .hero-sub{ opacity:1; transform:translateY(0); transition-delay:.5s; }
+  body.loaded #hero-content .btn-hero{ opacity:1; transform:translateY(0); transition-delay:.65s; }
+
+  /* REDUCED MOTION SUPPORT */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:0.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:0.001ms !important; scroll-behavior:auto !important;
+    }
+    .page-loader{ display:none !important; }
+  }
+
+  /* DEMO MODAL — hand-sketched explainer scenes, white bg / black ink style */
+  .demo-panel{
+    display:none; position:fixed; inset:0; z-index:400;
+    align-items:center; justify-content:center; padding:24px;
+  }
+  .demo-panel.open{ display:flex; }
+  .demo-backdrop{
+    position:absolute; inset:0; background:rgba(10,10,14,0.72); backdrop-filter:blur(4px);
+  }
+  .demo-modal{
+    position:relative; background:#FFFFFF; border:3px solid #14131A; border-radius:22px;
+    max-width:740px; width:100%; padding:32px; max-height:88vh; overflow:auto;
+    animation:panelIn .4s cubic-bezier(.16,.8,.24,1);
+  }
+  @keyframes panelIn{ from{ opacity:0; transform:translateY(-16px) scale(0.97); } to{ opacity:1; transform:translateY(0) scale(1); } }
+
+  .demo-close{
+    position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%;
+    border:2px solid #14131A; background:#FFFFFF; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-family:'JetBrains Mono'; font-weight:600; font-size:16px; color:#14131A; z-index:2;
+  }
+
+  .demo-inner{ display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .demo-scene{ flex:1 1 480px; min-width:280px; }
+  .demo-scene svg{ width:100%; height:auto; display:block; }
+  .demo-caption{
+    font-family:'JetBrains Mono'; font-size:12px; color:#8A8A8A;
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; padding-right:30px;
+  }
+
+  /* click me hint on the live cards */
+  .sol-clickhint{
+    font-family:'JetBrains Mono'; font-size:12.5px; font-weight:700; letter-spacing:0.02em;
+    color:var(--accent-2); margin-top:16px; display:inline-flex; align-items:center; gap:7px; align-self:flex-start;
+    padding:8px 14px; border-radius:100px; border:1px solid rgba(78,230,196,0.4);
+    animation:hintGlowCyan 2s ease-in-out infinite;
+  }
+  @keyframes hintGlowCyan{
+    0%,100%{ box-shadow:0 0 0px rgba(78,230,196,0); border-color:rgba(78,230,196,0.3); }
+    50%{ box-shadow:0 0 18px rgba(78,230,196,0.55); border-color:rgba(78,230,196,0.9); }
+  }
+  .sol-clickhint.coral{ color:var(--coral); animation:hintGlowCoral 2s ease-in-out infinite; }
+  @keyframes hintGlowCoral{
+    0%,100%{ box-shadow:0 0 0px rgba(255,122,89,0); border-color:rgba(255,122,89,0.3); }
+    50%{ box-shadow:0 0 18px rgba(255,122,89,0.55); border-color:rgba(255,122,89,0.9); }
+  }
+  .sol-clickhint.yellow{ color:var(--yellow); animation:hintGlowYellow 2s ease-in-out infinite; }
+  @keyframes hintGlowYellow{
+    0%,100%{ box-shadow:0 0 0px rgba(255,209,102,0); border-color:rgba(255,209,102,0.3); }
+    50%{ box-shadow:0 0 18px rgba(255,209,102,0.55); border-color:rgba(255,209,102,0.9); }
+  }
+  .sol-clickhint .arrow{ display:inline-block; animation:hintbounce 1.4s ease-in-out infinite; }
+  @keyframes hintbounce{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(4px); } }
+
+  /* only running washing machines physically shake, nothing else does */
+  @keyframes machineShake{
+    0%,100%{ transform:translate(0,0) rotate(0deg); }
+    20%{ transform:translate(-1.4px,0.7px) rotate(-0.5deg); }
+    40%{ transform:translate(1.2px,-0.9px) rotate(0.4deg); }
+    60%{ transform:translate(-1px,1px) rotate(-0.4deg); }
+    80%{ transform:translate(1.3px,-0.6px) rotate(0.5deg); }
+  }
+  .machine-group.running .machine-inner{ animation:machineShake .22s linear infinite; }
+
+  /* gentle walking bob for people, independent of their position transition */
+  @keyframes walkBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+  .bob-inner{ animation:walkBob .42s ease-in-out infinite; }
+
+  .q-person{ transition:transform .6s cubic-bezier(.4,0,.2,1); }
+  .q-person.entering{ transition:transform .5s ease, opacity .5s ease; opacity:0; }
+  .q-label{ font-family:'Caveat', cursive; font-size:22px; font-weight:700; fill:#14131A; text-anchor:middle; }
+
+  .machine-group{ cursor:default; transition:transform .3s ease; }
+  .machine-body{ fill:#FFFFFF; stroke:#14131A; stroke-width:3; }
+  .machine-porthole{ fill:#FFFFFF; stroke:#14131A; stroke-width:2.5; }
+  .machine-motion-lines{ stroke:#14131A; stroke-width:2; fill:none; stroke-linecap:round; opacity:0; transition:opacity .3s ease; }
+  .machine-group.running .machine-motion-lines{ opacity:1; }
+
+  .laundry-person{ transition:transform 1.8s ease-in-out, opacity .4s ease; }
+
+  .phone-mock{
+    flex:0 0 auto; width:150px; border:4px solid #14131A; border-radius:26px;
+    padding:16px 12px; background:#FFFFFF; text-align:center;
+  }
+  .phone-notch{ width:44px; height:6px; background:#14131A; border-radius:4px; margin:0 auto 14px; }
+  .phone-label{ font-family:'Caveat', cursive; font-size:16px; color:#8A8A8A; }
+  .phone-value{ font-family:'Caveat', cursive; font-size:40px; font-weight:700; color:#14131A; margin:2px 0 10px; }
+  .phone-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+  .phone-grid span{ display:block; aspect-ratio:1; border:2px solid #14131A; border-radius:3px; }
+  .phone-grid span.filled{ background:#14131A; }
+  /* MARSHAL carpark scene */
+  .demo-modal.wide{ max-width:920px; }
+  .demo-modal.wide .demo-scene{ width:100%; }
+  .lot-guide{ fill:none; stroke:#E6E6E6; stroke-width:1.5; stroke-dasharray:4 8; }
+  .marshal-hold{ position:relative; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  .speed-badge{
+    position:absolute; top:6px; right:6px; font-family:'JetBrains Mono'; font-size:13px; font-weight:700;
+    color:#FFFFFF; background:#14131A; padding:5px 11px; border-radius:100px;
+    opacity:0; transform:scale(0.8); transition:opacity .15s ease, transform .15s ease; pointer-events:none;
+  }
+  .marshal-hold.fast .speed-badge{ opacity:1; transform:scale(1); }
+  .hold-hint{
+    font-family:'JetBrains Mono'; font-size:12px; color:#8A8A8A; text-align:center; margin-top:12px;
+    letter-spacing:0.04em; user-select:none; -webkit-user-select:none;
+  }
+  .hold-hint b{ color:#14131A; }
+  #marshalPaint{ transition:opacity .2s linear; }
+
+  @media (max-width:760px){ .demo-modal{ padding:20px; } }
+
+  /* FOOTER */
+  footer{ border-top:1px solid var(--line); padding:44px 0; }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-row p{ font-size:13px; color:var(--ink-faint); font-family:'JetBrains Mono'; }
+</style>
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <svg class="loader-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 5L16 27L28 5" stroke="#F4F4F6" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M9 5H23" stroke="#6C7CFF" stroke-width="3.4" stroke-linecap="square"/>
+    </svg>
+  </div>
+</div>
+
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 5L16 27L28 5" stroke="#F4F4F6" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M9 5H23" stroke="#6C7CFF" stroke-width="3.4" stroke-linecap="square"/>
+      </svg>
+      <div class="logo-word"><b>V</b>eena<b>T</b>ech</div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-card">
+    <svg class="hero-illustration" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#241F4A"/>
+          <stop offset="100%" stop-color="#181530"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="800" fill="url(#panelGrad)"/>
+
+      <!-- notebook + pen, top left -->
+      <g transform="translate(150,150) rotate(-10)">
+        <ellipse cx="10" cy="105" rx="130" ry="18" fill="#000000" opacity="0.18"/>
+        <rect x="-110" y="-75" width="220" height="160" rx="14" fill="#F4F4F6"/>
+        <line x1="-90" y1="-45" x2="90" y2="-45" stroke="#C9CBD3" stroke-width="3"/>
+        <line x1="-90" y1="-18" x2="90" y2="-18" stroke="#C9CBD3" stroke-width="3"/>
+        <line x1="-90" y1="9" x2="90" y2="9" stroke="#C9CBD3" stroke-width="3"/>
+        <line x1="-90" y1="36" x2="40" y2="36" stroke="#C9CBD3" stroke-width="3"/>
+        <rect x="-110" y="-75" width="26" height="160" fill="#6C7CFF"/>
+        <g transform="translate(60,10) rotate(35)">
+          <rect x="-9" y="-95" width="18" height="150" rx="9" fill="#FF7A59"/>
+          <path d="M-9 -95 L9 -95 L0 -118 Z" fill="#2A2550"/>
+        </g>
+      </g>
+
+      <!-- coffee cup, top right -->
+      <g transform="translate(1030,150) rotate(6)">
+        <ellipse cx="0" cy="80" rx="70" ry="14" fill="#000000" opacity="0.18"/>
+        <path d="M-55 -55 L55 -55 L45 65 Q45 80 0 80 Q-45 80 -45 65 Z" fill="#F4F4F6"/>
+        <path d="M50 -25 Q95 -25 95 10 Q95 45 50 40" fill="none" stroke="#F4F4F6" stroke-width="12"/>
+        <path d="M-30 -95 Q-38 -75 -28 -60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+        <path d="M0 -100 Q-8 -80 2 -65" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+        <path d="M28 -95 Q20 -75 30 -60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+      </g>
+
+      <!-- laptop, bottom left -->
+      <g transform="translate(300,620) rotate(-6)">
+        <ellipse cx="0" cy="130" rx="240" ry="26" fill="#000000" opacity="0.2"/>
+        <rect x="-230" y="60" width="460" height="70" rx="10" fill="#2E2A54"/>
+        <rect x="-210" y="-160" width="420" height="230" rx="16" fill="#F4F4F6"/>
+        <rect x="-192" y="-142" width="384" height="194" rx="8" fill="#15131F"/>
+        <rect x="-170" y="-118" width="150" height="14" rx="7" fill="#6C7CFF"/>
+        <rect x="-170" y="-90" width="230" height="14" rx="7" fill="#4EE6C4"/>
+        <rect x="-170" y="-62" width="110" height="14" rx="7" fill="#FF7A59"/>
+        <rect x="-170" y="-34" width="190" height="14" rx="7" fill="#3A3560"/>
+        <rect x="-170" y="-6" width="140" height="14" rx="7" fill="#3A3560"/>
+      </g>
+
+      <!-- phone with QR code, bottom right -->
+      <g transform="translate(970,600) rotate(9)">
+        <ellipse cx="0" cy="150" rx="90" ry="18" fill="#000000" opacity="0.2"/>
+        <rect x="-90" y="-160" width="180" height="310" rx="26" fill="#F4F4F6"/>
+        <rect x="-74" y="-140" width="148" height="270" rx="10" fill="#FFFFFF"/>
+        <g transform="translate(-58,-124)">
+          <rect x="0" y="0" width="34" height="34" fill="#15131F"/>
+          <rect x="7" y="7" width="20" height="20" fill="#FFFFFF"/>
+          <rect x="13" y="13" width="8" height="8" fill="#15131F"/>
+          <rect x="82" y="0" width="34" height="34" fill="#15131F"/>
+          <rect x="89" y="7" width="20" height="20" fill="#FFFFFF"/>
+          <rect x="95" y="13" width="8" height="8" fill="#15131F"/>
+          <rect x="0" y="82" width="34" height="34" fill="#15131F"/>
+          <rect x="7" y="89" width="20" height="20" fill="#FFFFFF"/>
+          <rect x="13" y="95" width="8" height="8" fill="#15131F"/>
+          <rect x="46" y="10" width="10" height="10" fill="#15131F"/>
+          <rect x="60" y="10" width="10" height="10" fill="#15131F"/>
+          <rect x="46" y="24" width="10" height="10" fill="#15131F"/>
+          <rect x="46" y="46" width="10" height="10" fill="#15131F"/>
+          <rect x="60" y="46" width="10" height="10" fill="#15131F"/>
+          <rect x="74" y="46" width="10" height="10" fill="#15131F"/>
+          <rect x="46" y="60" width="10" height="10" fill="#15131F"/>
+          <rect x="88" y="60" width="10" height="10" fill="#15131F"/>
+          <rect x="46" y="74" width="10" height="10" fill="#15131F"/>
+          <rect x="74" y="74" width="10" height="10" fill="#15131F"/>
+          <rect x="100" y="74" width="10" height="10" fill="#15131F"/>
+          <rect x="46" y="88" width="10" height="10" fill="#15131F"/>
+          <rect x="74" y="88" width="10" height="10" fill="#15131F"/>
+        </g>
+      </g>
+    </svg>
+    <div class="hero-overlay"></div>
+    <div class="hero-spotlight" id="heroSpotlight"></div>
+    <div class="wrap" id="hero-content">
+      <h1 class="hero-h">
+        <span class="light">Practical thinking.</span>
+        <span class="bold">Powerful results.</span>
+      </h1>
+      <p class="hero-sub">VeenaTech is a Singapore-based studio building simple, practical tools for local businesses.</p>
+      <a href="#solutions" class="btn-hero">See our work</a>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="sticky-grid">
+      <div class="sticky-col reveal">
+        <div class="section-label label-coral">How we build</div>
+        <h2 class="section-h">We start with the <b class="highlight" style="--hl-color:rgba(255,122,89,0.35);">problem</b>, not the pitch.</h2>
+      </div>
+      <div class="num-list" style="margin-top:0;">
+        <div class="num-row reveal reveal-delay-1">
+          <div class="num-idx">01</div>
+          <div class="num-body">
+            <h3>Talk to real owners</h3>
+            <p>We start by understanding the actual daily pain, not the problem we imagine exists on paper.</p>
+          </div>
+        </div>
+        <div class="num-row reveal reveal-delay-2">
+          <div class="num-idx">02</div>
+          <div class="num-body">
+            <h3>Build fast, test with real users</h3>
+            <p>Working pilots in real businesses, not polished demos that never leave the lab.</p>
+          </div>
+        </div>
+        <div class="num-row reveal reveal-delay-3">
+          <div class="num-idx">03</div>
+          <div class="num-body">
+            <h3>Iterate until it's simple</h3>
+            <p>We keep refining until the tool disappears into the background, with no training required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label label-violet">Our solutions</div>
+      <h2 class="section-h">Tools we've built for <b class="highlight" style="--hl-color:rgba(108,124,255,0.35);">real businesses.</b></h2>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card live reveal reveal-delay-1" id="cardClearq" onclick="toggleDemo('clearq')">
+        <div class="sol-icon-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+        </div>
+        <h3>ClearQ SG</h3>
+        <p>Contactless queue management for GP clinics. Patients scan a QR code, get live updates on WhatsApp, and skip the waiting room entirely.</p>
+        <div class="sol-tag"><span class="dot"></span>LIVE</div>
+        <div class="sol-clickhint">Click to see how it works <span class="arrow">&rarr;</span></div>
+      </div>
+      <div class="sol-card live tint-coral reveal reveal-delay-2" id="cardLaundry" onclick="toggleDemo('laundry')">
+        <div class="sol-icon-badge coral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h1M12 6h1"/></svg>
+        </div>
+        <h3>Laundromat Status Checker</h3>
+        <p>Lets laundromats show real-time washing machine status online, so customers know exactly when to head down and how much time is left on their load.</p>
+        <div class="sol-tag dev"><span class="dot"></span>IN DEVELOPMENT</div>
+        <div class="sol-clickhint coral">Click to see how it works <span class="arrow">&rarr;</span></div>
+      </div>
+      <div class="sol-card live tint-yellow reveal reveal-delay-3" id="cardMarshal" onclick="toggleDemo('marshal')">
+        <div class="sol-icon-badge yellow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="2.2"><rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2.5v5.5H11V15"/><rect x="9" y="15" width="4" height="6" rx="1"/></svg>
+        </div>
+        <h3>MARSHAL</h3>
+        <p>A robot dog that repaints carpark lot markings. It walks to each lot and rolls fresh paint onto the corners, so crews no longer have to do it by hand.</p>
+        <div class="sol-tag dev"><span class="dot"></span>IN DEVELOPMENT</div>
+        <div class="sol-clickhint yellow">Click to see how it works <span class="arrow">&rarr;</span></div>
+      </div>
+      <div class="sol-card soon reveal reveal-delay-1">
+        <div class="plus">+</div>
+        <h3>New solution coming soon</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-panel" id="demo-clearq">
+    <div class="demo-backdrop" onclick="closeAllDemosUI()"></div>
+    <div class="demo-modal">
+      <div class="demo-close" onclick="closeAllDemosUI()">&times;</div>
+      <div class="demo-caption">Simplified animated simulation</div>
+      <div class="demo-inner">
+        <div class="demo-scene">
+          <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+            <g id="queueGroup"></g>
+            <g transform="translate(90,60)">
+              <g>
+                <rect x="-34" y="0" width="68" height="120" rx="4" fill="#FFFFFF" stroke="#14131A" stroke-width="3"/>
+                <circle cx="-20" cy="60" r="3" fill="#14131A"/>
+              </g>
+              <text x="0" y="-12" class="q-label" font-size="14">Doctor's Room</text>
+            </g>
+          </svg>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="phone-label">Now serving</div>
+          <div class="phone-value" id="clearqPhoneValue">Q01</div>
+          <div class="phone-label">Patient's phone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-panel" id="demo-laundry">
+    <div class="demo-backdrop" onclick="closeAllDemosUI()"></div>
+    <div class="demo-modal">
+      <div class="demo-close" onclick="closeAllDemosUI()">&times;</div>
+      <div class="demo-caption">Simplified animated simulation</div>
+      <div class="demo-inner">
+        <div class="demo-scene">
+          <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg">
+            <g id="machinesGroup"></g>
+            <g id="laundryPeopleGroup"></g>
+          </svg>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="phone-label">Available now</div>
+          <div class="phone-value" id="laundryPhoneValue">4/8</div>
+          <div class="phone-grid" id="laundryPhoneGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="demo-panel" id="demo-marshal">
+    <div class="demo-backdrop" onclick="closeAllDemosUI()"></div>
+    <div class="demo-modal wide">
+      <div class="demo-close" onclick="closeAllDemosUI()">&times;</div>
+      <div class="demo-caption">Simplified animated simulation</div>
+      <div class="demo-scene marshal-hold" id="marshalHold">
+        <div class="speed-badge">&#9654;&#9654; 2x</div>
+        <svg viewBox="0 0 760 516" xmlns="http://www.w3.org/2000/svg">
+          <g id="marshalLots"></g>
+          <g id="marshalPaint"></g>
+          <g id="marshalFx"></g>
+          <g id="marshalRobot"></g>
+          <g id="marshalTrafficA"></g>
+          <g id="marshalTrafficB"></g>
+          <g id="marshalSky"></g>
+        </svg>
+      </div>
+      <div class="hold-hint"><b>Press and hold</b> the animation to play it at 2x speed</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sticky-grid">
+      <div class="sticky-col reveal">
+        <div class="section-label label-pink">Why VeenaTech</div>
+        <h2 class="section-h">Small enough to <b class="highlight" style="--hl-color:rgba(255,111,165,0.35);">care</b>, sharp enough to <b class="highlight" style="--hl-color:rgba(78,230,196,0.35);">deliver.</b></h2>
+      </div>
+      <div class="why-list" style="margin-top:0;">
+        <div class="why-row reveal reveal-delay-1">
+          <h4>Singapore-based</h4>
+          <p>Built for the way local businesses actually operate.</p>
+        </div>
+        <div class="why-row reveal reveal-delay-2">
+          <h4>Hands-on</h4>
+          <p>Direct access to the people building your tool. No ticket queues, no account managers.</p>
+        </div>
+        <div class="why-row reveal reveal-delay-3">
+          <h4>No bloat, no jargon</h4>
+          <p>Just tools that work, explained in plain language and built to disappear into your day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-wrap reveal">
+    <div class="section-label label-cyan" style="display:inline-flex;">Get in touch</div>
+    <h2 class="contact-h">Have a problem<br><b class="highlight" style="--hl-color:rgba(255,209,102,0.4);">worth solving?</b></h2>
+    <p class="contact-sub">Whether it's a question about ClearQ SG or something else entirely, we'd like to hear about it.</p>
+    <a href="mailto:veenatechsupport@gmail.com" class="btn-email">veenatechsupport@gmail.com</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="fact-strip reveal">
+    <div class="fact-label">Did you know</div>
+    <p class="fact-text" id="fact-text"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="logo">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 5L16 27L28 5" stroke="#F4F4F6" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M9 5H23" stroke="#6C7CFF" stroke-width="3.4" stroke-linecap="square"/>
+      </svg>
+      <div class="logo-word" style="font-size:15px;"><b>V</b>eena<b>T</b>ech</div>
+    </div>
+    <p>&copy; 2026 VEENATECH PTE LTD. BUILT IN SINGAPORE</p>
+  </div>
+</footer>
+
+<script>
+  // page loader: show briefly, then fade out and trigger hero entrance animation
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('pageLoader').classList.add('hidden');
+      document.body.classList.add('loaded');
+    }, 700);
+  });
+
+  // hero cursor spotlight (torch effect): follows mouse position within the hero section
+  const heroSection = document.querySelector('.hero-card');
+  const heroSpotlight = document.getElementById('heroSpotlight');
+  heroSection.addEventListener('mousemove', (e) => {
+    const rect = heroSection.getBoundingClientRect();
+    heroSpotlight.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+    heroSpotlight.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  });
+
+  // 3D tilt on solution cards: follows cursor position within each card
+  document.querySelectorAll('.sol-card.live').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+      const rotateX = -((y - rect.height / 2) / (rect.height / 2)) * 6;
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.015)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // ===== PRODUCT DEMO ANIMATIONS (sketch style) =====
+  // small helper to build SVG elements without a template string mess
+  function svgEl(tag, attrs){
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for(const key in attrs){ el.setAttribute(key, attrs[key]); }
+    return el;
+  }
+
+  let openDemo = null;          // 'clearq' | 'laundry' | null
+  let clearqInterval = null;
+  let laundryPersonInterval = null;
+
+  // ---- ClearQ SG queue simulation ----
+  let queue = [];
+  let queuePersonEls = new Map();
+  let qCounter = 1;
+  function formatQ(n){ return 'Q' + String(n).padStart(2, '0'); }
+
+  function createPersonEl(qNum){
+    const g = svgEl('g', { class: 'q-person' });
+    const inner = svgEl('g', { class: 'bob-inner' });
+    inner.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 12, fill: '#FFFFFF', stroke: '#14131A', 'stroke-width': 3 }));
+    inner.appendChild(svgEl('path', {
+      d: 'M0 12 L0 42 M0 42 L-10 62 M0 42 L10 62 M-14 26 L0 34 L14 26',
+      fill: 'none', stroke: '#14131A', 'stroke-width': 3, 'stroke-linecap': 'round'
+    }));
+    const label = svgEl('text', { class: 'q-label', x: 0, y: -20 });
+    label.textContent = qNum;
+    g.appendChild(inner);
+    g.appendChild(label);
+    return g;
+  }
+
+  function renderQueuePositions(){
+    const frontX = 210, gap = 105;
+    queue.forEach((person, i) => {
+      const x = frontX + (i * gap);
+      let el = queuePersonEls.get(person.id);
+      if(!el){
+        el = createPersonEl(person.qNum);
+        document.getElementById('queueGroup').appendChild(el);
+        queuePersonEls.set(person.id, el);
+        el.style.transform = `translate(${x + 50}px,60px)`;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          el.style.transform = `translate(${x}px,60px)`;
+        }));
+      } else {
+        el.style.transform = `translate(${x}px,60px)`;
+      }
+    });
+  }
+
+  function initClearQueue(){
+    const groupEl = document.getElementById('queueGroup');
+    if(!groupEl) return;
+    groupEl.innerHTML = '';
+    queuePersonEls.clear();
+    queue = [];
+    qCounter = 1;
+    for(let i = 0; i < 5; i++){
+      queue.push({ id: 'p' + qCounter, qNum: formatQ(qCounter) });
+      qCounter++;
+    }
+    renderQueuePositions();
+    document.getElementById('clearqPhoneValue').textContent = queue[0].qNum;
+  }
+
+  function advanceQueue(){
+    if(!queue.length) return;
+    const entering = queue[0];
+    document.getElementById('clearqPhoneValue').textContent = entering.qNum;
+    const el = queuePersonEls.get(entering.id);
+    if(el){
+      el.classList.add('entering');
+      el.style.transform = 'translate(40px,50px) scale(0.5)';
+    }
+    setTimeout(() => {
+      if(el){ el.remove(); }
+      queuePersonEls.delete(entering.id);
+      queue.shift();
+      queue.push({ id: 'p' + qCounter, qNum: formatQ(qCounter) });
+      qCounter++;
+      renderQueuePositions();
+    }, 520);
+  }
+
+  // ---- Laundromat machine simulation ----
+  let machines = [];
+  let laundryQueue = [];      // pending {type:'load'|'unload', machine} requests
+  let laundryBusy = false;    // true while a person animation is currently playing
+
+  function createMachineEl(id, x, y){
+    const g = svgEl('g', { class: 'machine-group', id: id });
+    g.style.transform = `translate(${x}px,${y}px)`;
+    const inner = svgEl('g', { class: 'machine-inner' });
+    inner.appendChild(svgEl('rect', { class: 'machine-body', x: -48, y: -42, width: 96, height: 88, rx: 8 }));
+    inner.appendChild(svgEl('circle', { class: 'machine-porthole', cx: 0, cy: 6, r: 28 }));
+    inner.appendChild(svgEl('path', {
+      class: 'machine-motion-lines',
+      d: 'M-14 -4 Q-4 -12 9 -5 M-13 14 Q1 8 13 15'
+    }));
+    inner.appendChild(svgEl('rect', { x: -38, y: -34, width: 10, height: 6, fill: '#14131A' }));
+    inner.appendChild(svgEl('rect', { x: -24, y: -34, width: 10, height: 6, fill: '#14131A' }));
+    g.appendChild(inner);
+    return g;
+  }
+
+  function createLaundryPersonEl(carrying){
+    const g = svgEl('g', { class: 'laundry-person' });
+    const inner = svgEl('g', { class: 'bob-inner' });
+    inner.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 11, fill: '#FFFFFF', stroke: '#14131A', 'stroke-width': 3 }));
+    inner.appendChild(svgEl('path', {
+      d: 'M0 11 L0 34 M0 34 L-9 54 M0 34 L9 54',
+      fill: 'none', stroke: '#14131A', 'stroke-width': 3, 'stroke-linecap': 'round'
+    }));
+    // empty-handed walking arms (swinging out and down)
+    const armsEmpty = svgEl('path', {
+      class: 'arms-empty',
+      d: 'M-11 18 L-17 33 M11 18 L17 33',
+      fill: 'none', stroke: '#14131A', 'stroke-width': 3, 'stroke-linecap': 'round'
+    });
+    // holding arms, curved inward to cradle the bundle
+    const armsHolding = svgEl('path', {
+      class: 'arms-holding',
+      d: 'M-11 18 L-7 27 M11 18 L7 27',
+      fill: 'none', stroke: '#14131A', 'stroke-width': 3, 'stroke-linecap': 'round'
+    });
+    const bundleGroup = svgEl('g', { class: 'bundle-group' });
+    bundleGroup.appendChild(svgEl('path', {
+      d: 'M-12 24 Q-16 14 -6 12 Q0 6 8 12 Q18 14 14 24 Q16 32 6 32 Q-2 36 -10 32 Q-16 30 -12 24 Z',
+      fill: '#FFFFFF', stroke: '#14131A', 'stroke-width': 2.5
+    }));
+    bundleGroup.appendChild(svgEl('path', { d: 'M-6 20 Q0 16 6 20', fill: 'none', stroke: '#14131A', 'stroke-width': 1.5 }));
+
+    if(carrying){
+      armsEmpty.style.display = 'none';
+    } else {
+      armsHolding.style.display = 'none';
+      bundleGroup.style.display = 'none';
+    }
+
+    inner.appendChild(armsEmpty);
+    inner.appendChild(armsHolding);
+    inner.appendChild(bundleGroup);
+    g.appendChild(inner);
+    return g;
+  }
+
+  // switches a person from empty-handed to carrying, used the moment they retrieve clothes
+  function giveBundleToPerson(personEl){
+    const armsEmpty = personEl.querySelector('.arms-empty');
+    const armsHolding = personEl.querySelector('.arms-holding');
+    const bundleGroup = personEl.querySelector('.bundle-group');
+    if(armsEmpty){ armsEmpty.style.display = 'none'; }
+    if(armsHolding){ armsHolding.style.display = ''; }
+    if(bundleGroup){ bundleGroup.style.display = ''; }
+  }
+
+  // switches a person from carrying to empty-handed, used the moment they load a machine
+  function takeBundleFromPerson(personEl){
+    const armsEmpty = personEl.querySelector('.arms-empty');
+    const armsHolding = personEl.querySelector('.arms-holding');
+    const bundleGroup = personEl.querySelector('.bundle-group');
+    if(armsHolding){ armsHolding.style.display = 'none'; }
+    if(bundleGroup){ bundleGroup.style.display = 'none'; }
+    if(armsEmpty){ armsEmpty.style.display = ''; }
+  }
+
+  function updateLaundryDashboard(){
+    const available = machines.filter(m => m.state === 'available').length;
+    document.getElementById('laundryPhoneValue').textContent = available + '/8';
+    const gridEl = document.getElementById('laundryPhoneGrid');
+    gridEl.innerHTML = '';
+    machines.forEach(m => {
+      const span = document.createElement('span');
+      if(m.state === 'running'){ span.className = 'filled'; }
+      gridEl.appendChild(span);
+    });
+  }
+
+  function setMachineState(m, state){
+    m.state = state;
+    m.el.classList.toggle('running', state === 'running');
+    updateLaundryDashboard();
+  }
+
+  const ENTRY_X = 340, ENTRY_Y = 310;
+
+  function scheduleMachineFinish(m){
+    const duration = 4500 + Math.random() * 3500;
+    m.timeoutId = setTimeout(() => {
+      if(laundryQueue.some(req => req.machine.id === m.id)) return;
+      laundryQueue.push({ type: 'unload', machine: m });
+      processLaundryQueue();
+    }, duration);
+  }
+
+  function initMachines(){
+    const groupEl = document.getElementById('machinesGroup');
+    if(!groupEl) return;
+    machines.forEach(m => { if(m.timeoutId){ clearTimeout(m.timeoutId); } });
+    groupEl.innerHTML = '';
+    machines = [];
+    laundryQueue = [];
+    laundryBusy = false;
+    const startStates = ['running', 'available', 'running', 'available', 'available', 'running', 'available', 'running'];
+    for(let i = 0; i < 8; i++){
+      const col = i % 4, row = Math.floor(i / 4);
+      const x = 110 + col * 150, y = 90 + row * 150;
+      const id = 'm' + i;
+      const el = createMachineEl(id, x, y);
+      groupEl.appendChild(el);
+      const m = { id, state: startStates[i], el, x, y, timeoutId: null };
+      if(m.state === 'running'){ el.classList.add('running'); scheduleMachineFinish(m); }
+      machines.push(m);
+    }
+    updateLaundryDashboard();
+  }
+
+  // only one person animation plays at a time; this pulls the next queued request once free
+  function processLaundryQueue(){
+    if(laundryBusy || laundryQueue.length === 0) return;
+    const request = laundryQueue.shift();
+    // re-check the machine is still in the expected state before animating
+    if(request.type === 'load' && request.machine.state !== 'available'){ processLaundryQueue(); return; }
+    if(request.type === 'unload' && request.machine.state !== 'running'){ processLaundryQueue(); return; }
+    laundryBusy = true;
+    if(request.type === 'load'){ animateLaundryPerson(request.machine); }
+    else { animateLaundryPickup(request.machine); }
+  }
+
+  // person arrives carrying a bundle, loads an available machine, then walks away empty-handed
+  function animateLaundryPerson(machine){
+    const groupEl = document.getElementById('laundryPeopleGroup');
+    const personEl = createLaundryPersonEl(true);
+    personEl.style.transform = `translate(${ENTRY_X}px,${ENTRY_Y}px)`;
+    personEl.style.opacity = '1';
+    groupEl.appendChild(personEl);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      personEl.style.transform = `translate(${machine.x}px,${machine.y + 60}px)`;
+    }));
+    setTimeout(() => {
+      setMachineState(machine, 'running');
+      scheduleMachineFinish(machine);
+      takeBundleFromPerson(personEl);
+      // walk back to the entry point, then fade out
+      personEl.style.transform = `translate(${ENTRY_X}px,${ENTRY_Y}px)`;
+      setTimeout(() => {
+        personEl.style.opacity = '0';
+        setTimeout(() => {
+          personEl.remove();
+          laundryBusy = false;
+          processLaundryQueue();
+        }, 400);
+      }, 1850);
+    }, 1850);
+  }
+
+  // when a wash finishes, a person walks over, retrieves the clothes, and carries them back out
+  function animateLaundryPickup(machine){
+    const groupEl = document.getElementById('laundryPeopleGroup');
+    const personEl = createLaundryPersonEl(false);
+    personEl.style.transform = `translate(${ENTRY_X}px,${ENTRY_Y}px)`;
+    personEl.style.opacity = '1';
+    groupEl.appendChild(personEl);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      personEl.style.transform = `translate(${machine.x}px,${machine.y + 60}px)`;
+    }));
+    setTimeout(() => {
+      // arrived: machine becomes available again right as the clothes are taken out
+      setMachineState(machine, 'available');
+      giveBundleToPerson(personEl);
+      setTimeout(() => {
+        personEl.style.transform = `translate(${ENTRY_X}px,${ENTRY_Y}px)`;
+        setTimeout(() => {
+          personEl.style.opacity = '0';
+          setTimeout(() => {
+            personEl.remove();
+            laundryBusy = false;
+            processLaundryQueue();
+          }, 400);
+        }, 1850);
+      }, 600);
+    }, 1850);
+  }
+
+  function laundryTick(){
+    if(!machines.length) return;
+    const available = machines.filter(m => m.state === 'available');
+    if(available.length === 0) return;
+    const target = available[Math.floor(Math.random() * available.length)];
+    if(laundryQueue.some(req => req.machine.id === target.id)) return;
+    laundryQueue.push({ type: 'load', machine: target });
+    processLaundryQueue();
+  }
+
+  // ---- MARSHAL: a Unitree Go2 EDU repainting faded carpark lot corners ----
+  // One requestAnimationFrame loop drives the robot, its arm, the paint and the traffic,
+  // so every moving part stays in sync. The robot's origin is the roller's contact point
+  // on the ground, which is why fresh paint is always laid exactly under the roller.
+  const MARSHAL_CFG = { lots: 4, x0: 150, y0: 134, w: 115, h: 122, arm: 28, entryX: 880, entryY: 282 };
+  const MARSHAL_SCALE = 1;       // draws the robot at a size that reads well inside the popup
+  const MARSHAL_MOVE_SPEED = 190;   // px per second walking with the roller lifted
+  const MARSHAL_PAINT_SPEED = 64;   // px per second while rolling paint
+  const MARSHAL_RED = '#E0322F';
+  const MARSHAL_FADED = '#F0B9B7';
+  const MS_INK = '#14131A';
+  const ROAD = { edgeY: 310, laneAY: 396, dividerY: 408, laneBY: 494, bottomY: 506 };
+  // Go2 side profile, facing right, in local units (ground at y = 0)
+  const GO2 = {
+    hips: { front: [-64, -60], back: [-118, -60] },
+    thigh: 36, calf: 36,
+    shoulder: [-92, -96], armA: 66, armB: 72,
+    rollerDown: [0, -8], rollerUp: [6, -36],
+    lidar: [-38, -47]
+  };
+  let marshalState = null;
+
+  function easeInOut(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  // two link inverse kinematics: given a joint and a target, find the middle joint.
+  // bend = 1 puts the middle joint behind (legs), bend = -1 puts it above (arm)
+  function solveIK(hx, hy, tx, ty, l1, l2, bend){
+    let dx = tx - hx, dy = ty - hy;
+    let d = Math.hypot(dx, dy);
+    const maxD = l1 + l2 - 0.01;
+    if(d > maxD){ dx *= maxD / d; dy *= maxD / d; d = maxD; }
+    const base = Math.atan2(dy, dx);
+    const a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+    const ang = base + bend * a;
+    return { mx: hx + l1 * Math.cos(ang), my: hy + l1 * Math.sin(ang), ex: hx + dx, ey: hy + dy };
+  }
+
+  // trot foot path relative to the hip: planted and sliding back, then lifted and swung forward
+  function footOffset(phase, amp){
+    const A = 14, lift = 9;
+    let u = (phase / (2 * Math.PI)) % 1;
+    if(u < 0){ u += 1; }
+    if(u < 0.5){ return { x: A * (1 - 4 * u) * amp, y: 0 }; }
+    const s = (u - 0.5) * 2;
+    const e = s * s * (3 - 2 * s);
+    return { x: (-A + 2 * A * e) * amp, y: -lift * Math.sin(Math.PI * s) * amp };
+  }
+
+  // the existing corner marks, in the order the robot repaints them
+  function marshalMarks(){
+    const c = MARSHAL_CFG, a = c.arm;
+    const xs = [];
+    for(let i = 0; i <= c.lots; i++){ xs.push(c.x0 + i * c.w); }
+    const top = c.y0, bot = c.y0 + c.h, last = xs.length - 1;
+    const marks = [];
+    for(let i = last; i >= 0; i--){
+      const x = xs[i];
+      let strokes;
+      if(i === last){ strokes = [[[x, bot - a], [x, bot], [x - a, bot]]]; }
+      else if(i === 0){ strokes = [[[x, bot - a], [x, bot], [x + a, bot]]]; }
+      else { strokes = [[[x, bot - a], [x, bot]], [[x + a, bot], [x - a, bot]]]; }
+      marks.push({ corner: [x, bot], strokes });
+    }
+    xs.forEach((x, i) => {
+      let strokes;
+      if(i === 0){ strokes = [[[x, top + a], [x, top], [x + a, top]]]; }
+      else if(i === last){ strokes = [[[x, top + a], [x, top], [x - a, top]]]; }
+      else { strokes = [[[x, top + a], [x, top]], [[x - a, top], [x + a, top]]]; }
+      marks.push({ corner: [x, top], strokes });
+    });
+    return marks;
+  }
+
+  function buildMarshalSegments(){
+    const c = MARSHAL_CFG;
+    const segs = [];
+    let cur = { x: c.entryX, y: c.entryY };
+    let face = -1;
+    const moveTo = (x, y) => {
+      const d = Math.hypot(x - cur.x, y - cur.y);
+      if(Math.abs(x - cur.x) > 1){ face = x > cur.x ? 1 : -1; }
+      if(d > 0.5){ segs.push({ type: 'move', from: { ...cur }, to: { x, y }, face, duration: Math.max(450, d / MARSHAL_MOVE_SPEED * 1000) }); }
+      cur = { x, y };
+    };
+    const paintTo = (x, y) => {
+      const d = Math.hypot(x - cur.x, y - cur.y);
+      segs.push({ type: 'paint', from: { ...cur }, to: { x, y }, face, duration: d / MARSHAL_PAINT_SPEED * 1000 });
+      cur = { x, y };
+    };
+    marshalMarks().forEach((mark, mi) => {
+      const isBottom = mi < MARSHAL_CFG.lots + 1;
+      mark.strokes.forEach((pts, si) => {
+        moveTo(pts[0][0], pts[0][1]);
+        if(si === 0){ segs.push({ type: 'scan', target: { x: mark.corner[0], y: mark.corner[1] }, duration: 700 }); }
+        // the robot paints while reversing, so its feet stay ahead of the roller and
+        // never step in wet paint. Turn around first if it is facing the wrong way.
+        let need = 0;
+        for(let i = 1; i < pts.length; i++){
+          const dx = pts[i][0] - pts[i - 1][0];
+          if(Math.abs(dx) > 1){ need = dx > 0 ? -1 : 1; }
+        }
+        if(need && need !== face){ segs.push({ type: 'turn', to: need, duration: 520 }); face = need; }
+        segs.push({ type: 'arm', dir: 'down', duration: 450 });
+        for(let i = 1; i < pts.length; i++){ paintTo(pts[i][0], pts[i][1]); }
+        segs.push({ type: 'arm', dir: 'up', duration: 380 });
+        // after a horizontal stroke, step off the fresh line into the lot before walking on
+        const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+        if(Math.abs(last[0] - prev[0]) > 1){
+          const off = isBottom ? -MARSHAL_CFG.arm : MARSHAL_CFG.arm;
+          const keep = face;
+          moveTo(last[0], last[1] + off);
+          face = keep;
+        }
+      });
+    });
+    moveTo(c.entryX, c.entryY);
+    segs.push({ type: 'wait', duration: 1500 });
+    segs.push({ type: 'fade', duration: 900 });
+    segs.push({ type: 'reset', duration: 0 });
+    return segs;
+  }
+
+  function drawMarshalScene(){
+    const g = document.getElementById('marshalLots');
+    g.innerHTML = '';
+    const c = MARSHAL_CFG;
+    const right = c.x0 + c.lots * c.w;
+    // kerb behind the lots
+    g.appendChild(svgEl('line', { x1: c.x0 - 50, y1: c.y0 - 10, x2: right + 50, y2: c.y0 - 10, stroke: MS_INK, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    for(let i = 0; i < c.lots; i++){
+      g.appendChild(svgEl('rect', { class: 'lot-guide', x: c.x0 + i * c.w, y: c.y0, width: c.w, height: c.h }));
+    }
+    // the old corner markings, faded and worn
+    marshalMarks().forEach(m => m.strokes.forEach(pts => {
+      g.appendChild(svgEl('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: MARSHAL_FADED, 'stroke-width': 6, 'stroke-dasharray': '9 3 5 4', 'stroke-linejoin': 'round' }));
+    }));
+    // carpark aisle: two lanes of traffic below the lots, never crossing the markings
+    g.appendChild(svgEl('line', { x1: 0, y1: ROAD.edgeY, x2: 760, y2: ROAD.edgeY, stroke: MS_INK, 'stroke-width': 2.5 }));
+    g.appendChild(svgEl('line', { x1: 0, y1: ROAD.dividerY, x2: 760, y2: ROAD.dividerY, stroke: '#CFCFCF', 'stroke-width': 2, 'stroke-dasharray': '18 14' }));
+    g.appendChild(svgEl('line', { x1: 0, y1: ROAD.bottomY, x2: 760, y2: ROAD.bottomY, stroke: MS_INK, 'stroke-width': 2.5 }));
+    // direction arrow painted in the centre of each lane
+    const arrow = (x, y, dir) => svgEl('path', { d: `M${x - 34 * dir} ${y} L${x + 34 * dir} ${y} M${x + 18 * dir} ${y - 14} L${x + 34 * dir} ${y} L${x + 18 * dir} ${y + 14}`, fill: 'none', stroke: '#D6D6D6', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    g.appendChild(arrow(380, (ROAD.edgeY + ROAD.dividerY) / 2, -1));
+    g.appendChild(arrow(380, (ROAD.dividerY + ROAD.bottomY) / 2, 1));
+  }
+
+  // ---- the robot: an angular Go2 EDU with the MARSHAL roller arm ----
+  const GO2_COL = {
+    shell: '#D3D6DC', shellMid: '#B9BDC4', shellDark: '#8F949D', panel: '#BEC2C9',
+    black: '#1C1D22', metal: '#2A2C32', joint: '#3A3D45', blue: '#3A6BFF',
+    farShell: '#959AA4', farStripe: '#7D838D', farCalf: '#8A909A', farLine: '#5B6069', farFoot: '#3A3C42'
+  };
+
+  // points of a tapered bar between two joints, so limbs stay crisp and angular at any pose
+  function quadPts(x1, y1, x2, y2, w1, w2){
+    const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+    const pts = [
+      [x1 + nx * w1 / 2, y1 + ny * w1 / 2], [x2 + nx * w2 / 2, y2 + ny * w2 / 2],
+      [x2 - nx * w2 / 2, y2 - ny * w2 / 2], [x1 - nx * w1 / 2, y1 - ny * w1 / 2]
+    ];
+    return pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+  }
+
+  function makeGo2Leg(far){
+    const C = GO2_COL;
+    const line = far ? C.farLine : MS_INK;
+    const g = svgEl('g', {});
+    const calf = svgEl('polygon', { fill: far ? C.farCalf : C.shellMid, stroke: line, 'stroke-width': 1.6, 'stroke-linejoin': 'miter' });
+    const thigh = svgEl('polygon', { fill: far ? C.farShell : C.shell, stroke: line, 'stroke-width': 1.8, 'stroke-linejoin': 'miter' });
+    const stripe = svgEl('polygon', { fill: far ? C.farStripe : C.shellDark });
+    const hipCap = svgEl('circle', { r: 9.5, fill: far ? C.farShell : C.shellMid, stroke: line, 'stroke-width': 2 });
+    const hipHub = svgEl('circle', { r: 3.4, fill: far ? C.farLine : C.metal });
+    const knee = svgEl('circle', { r: 4.6, fill: far ? C.farStripe : C.shellDark, stroke: line, 'stroke-width': 1.6 });
+    const foot = svgEl('circle', { r: 4.6, fill: far ? C.farFoot : C.black });
+    [calf, thigh, stripe, knee, hipCap, hipHub, foot].forEach(el => g.appendChild(el));
+    return { g, calf, thigh, stripe, hipCap, hipHub, knee, foot };
+  }
+
+  function createGo2(){
+    const C = GO2_COL;
+    const root = svgEl('g', {});
+    root.appendChild(svgEl('ellipse', { cx: -72, cy: 2, rx: 72, ry: 5, fill: MS_INK, opacity: '0.1' }));
+    const farLayer = svgEl('g', {});
+    const body = svgEl('g', {});
+    const nearLayer = svgEl('g', {});
+    const armLayer = svgEl('g', {});
+    [farLayer, body, nearLayer, armLayer].forEach(el => root.appendChild(el));
+
+    const legDefs = [
+      { hip: 'front', far: true, off: Math.PI },
+      { hip: 'back', far: true, off: 0 },
+      { hip: 'front', far: false, off: 0 },
+      { hip: 'back', far: false, off: Math.PI }
+    ];
+    const legs = legDefs.map(d => {
+      const leg = makeGo2Leg(d.far);
+      (d.far ? farLayer : nearLayer).appendChild(leg.g);
+      return Object.assign(leg, d);
+    });
+
+    const poly = (points, fill, stroke, sw) => svgEl('polygon', { points, fill, stroke: stroke || 'none', 'stroke-width': sw || 0, 'stroke-linejoin': 'miter' });
+    const TORSO = '-134,-74 -126,-84 -60,-84 -50,-77 -50,-57 -56,-50 -126,-50 -134,-58';
+
+    // paint canister at the rear, with a window showing how much paint is left
+    body.appendChild(poly('-129,-84 -129,-97 -126,-100 -114,-100 -111,-97 -111,-84', '#ECEEF1', MS_INK, 2));
+    body.appendChild(poly('-124,-100 -124,-104 -116,-104 -116,-100', C.metal));
+    body.appendChild(poly('-126,-96 -114,-96 -114,-87 -126,-87', '#FFFFFF', '#6E737C', 0.8));
+    const canFill = svgEl('rect', { x: -126, y: -96, width: 12, height: 9, fill: MARSHAL_RED });
+    body.appendChild(canFill);
+
+    // torso shell: faceted panels with a darker belly
+    body.appendChild(poly('-138,-71 -134,-74 -134,-60 -138,-62', C.metal));
+    body.appendChild(poly(TORSO, C.shell));
+    body.appendChild(poly('-132,-57 -50,-57 -56,-50 -126,-50', C.shellDark));
+    body.appendChild(svgEl('path', { d: 'M-124,-81 L-61,-81', stroke: '#FFFFFF', 'stroke-width': 1.6, opacity: '0.8' }));
+    body.appendChild(poly('-118,-77 -72,-77 -66,-71 -66,-64 -114,-64 -120,-70', C.panel, '#6E737C', 1));
+    // side label, counter flipped so it always reads correctly
+    const label = svgEl('text', { x: -93, y: -68, 'font-family': 'JetBrains Mono, monospace', 'font-size': 6.6, 'font-weight': 700, 'letter-spacing': 1.2, fill: '#4A4E57', 'text-anchor': 'middle' });
+    label.textContent = 'MARSHAL';
+    const labelG = svgEl('g', {});
+    labelG.appendChild(label);
+    body.appendChild(labelG);
+    body.appendChild(svgEl('path', { d: 'M-130,-66 L-124,-66 M-130,-62 L-124,-62', stroke: '#7D838D', 'stroke-width': 1.2 }));
+    body.appendChild(poly(TORSO, 'none', MS_INK, 2.2));
+
+    // head: chamfered block with a black face plate, twin cameras and the LiDAR under the chin
+    body.appendChild(poly('-52,-82 -36,-82 -26,-73 -24,-61 -30,-52 -52,-52', '#C6CAD1', MS_INK, 2.2));
+    body.appendChild(poly('-36,-79 -28,-71 -26.5,-62 -31,-55 -38,-55 -38,-79', C.black));
+    [[-31.8, -70], [-31.2, -62]].forEach(([x, y]) => {
+      body.appendChild(svgEl('circle', { cx: x, cy: y, r: 2.3, fill: C.joint, stroke: '#7A8090', 'stroke-width': 0.8 }));
+      body.appendChild(svgEl('circle', { cx: x + 0.7, cy: y - 0.7, r: 0.7, fill: '#9FC0FF' }));
+    });
+    body.appendChild(svgEl('path', { d: 'M-50,-79 L-38,-79', stroke: '#FFFFFF', 'stroke-width': 1.3, opacity: '0.8' }));
+    body.appendChild(poly('-46,-52 -30,-52 -33,-45 -43,-45', C.black, MS_INK, 1.2));
+    body.appendChild(svgEl('path', { d: 'M-42,-48.5 L-34,-48.5', stroke: '#3A7BFF', 'stroke-width': 1.4 }));
+
+    // EDU sensor mast near the front: blue LiDAR dome inside a carry handle
+    body.appendChild(svgEl('path', { d: 'M-74,-84 L-74,-101 L-54,-101 L-54,-84', fill: 'none', stroke: C.metal, 'stroke-width': 2.4, 'stroke-linejoin': 'miter' }));
+    body.appendChild(poly('-67,-84 -67,-90 -61,-90 -61,-84', C.metal));
+    body.appendChild(svgEl('path', { d: 'M-69.5,-90 A5.5,5.5 0 0 1 -58.5,-90 Z', fill: C.blue, stroke: MS_INK, 'stroke-width': 1.3 }));
+    body.appendChild(svgEl('circle', { cx: -62, cy: -93, r: 1.1, fill: '#CFE0FF' }));
+
+    // arm turret on the back
+    body.appendChild(poly('-104,-84 -80,-84 -83,-89 -101,-89', C.metal, MS_INK, 1.4));
+    body.appendChild(poly('-99,-89 -85,-89 -85,-99 -99,-99', '#1F2026', MS_INK, 1.4));
+    body.appendChild(svgEl('path', { d: 'M-97,-94 L-87,-94', stroke: '#5A5E68', 'stroke-width': 1.2 }));
+
+    // MARSHAL roller arm: two angular black links ending in the paint roller
+    const hose = svgEl('path', { fill: 'none', stroke: '#6B6B76', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const linkA = svgEl('polygon', { fill: '#26282E', stroke: MS_INK, 'stroke-width': 1.6, 'stroke-linejoin': 'miter' });
+    const linkAHi = svgEl('line', { stroke: '#5A5E68', 'stroke-width': 1.2 });
+    const linkB = svgEl('polygon', { fill: '#26282E', stroke: MS_INK, 'stroke-width': 1.6, 'stroke-linejoin': 'miter' });
+    const linkBHi = svgEl('line', { stroke: '#5A5E68', 'stroke-width': 1 });
+    const shoulderJ = svgEl('circle', { cx: GO2.shoulder[0], r: 6.5, fill: C.joint, stroke: MS_INK, 'stroke-width': 1.8 });
+    const shoulderHub = svgEl('circle', { cx: GO2.shoulder[0], r: 2.4, fill: C.shellDark });
+    const elbowJ = svgEl('circle', { r: 5.2, fill: C.joint, stroke: MS_INK, 'stroke-width': 1.8 });
+    const elbowHub = svgEl('circle', { r: 2, fill: C.shellDark });
+    const roller = svgEl('circle', { r: 8.5, fill: '#F2A9A6', stroke: MS_INK, 'stroke-width': 2.2 });
+    const rollerCore = svgEl('circle', { r: 4.4, fill: 'none', stroke: '#C2403C', 'stroke-width': 1 });
+    const spinner = svgEl('g', {});
+    spinner.appendChild(svgEl('path', { d: 'M-5.5,0 L5.5,0 M0,-5.5 L0,5.5', stroke: MS_INK, 'stroke-width': 1.5 }));
+    spinner.appendChild(svgEl('circle', { r: 1.8, fill: MS_INK }));
+    [hose, linkA, linkAHi, linkB, linkBHi, shoulderJ, shoulderHub, elbowJ, elbowHub, roller, rollerCore, spinner].forEach(el => armLayer.appendChild(el));
+
+    return { root, body, canFill, labelG, legs, hose, linkA, linkAHi, linkB, linkBHi, shoulderJ, shoulderHub, elbowJ, elbowHub, roller, rollerCore, spinner };
+  }
+
+  function setLine(el, x1, y1, x2, y2){
+    el.setAttribute('x1', x1.toFixed(2)); el.setAttribute('y1', y1.toFixed(2));
+    el.setAttribute('x2', x2.toFixed(2)); el.setAttribute('y2', y2.toFixed(2));
+  }
+
+  function setCircle(el, x, y){
+    el.setAttribute('cx', x.toFixed(2)); el.setAttribute('cy', y.toFixed(2));
+  }
+
+  function renderGo2(s){
+    const r = s.robot;
+    r.root.setAttribute('transform', `translate(${s.pos.x.toFixed(2)},${s.pos.y.toFixed(2)}) scale(${(s.faceVis * MARSHAL_SCALE).toFixed(3)},${MARSHAL_SCALE})`);
+    // keep the side label readable whichever way the robot faces
+    r.labelG.setAttribute('transform', `translate(-93,0) scale(${s.faceVis < 0 ? -1 : 1},1) translate(93,0)`);
+    // paint left in the canister drops as lines are painted
+    const lvl = 9 * (1 - 0.85 * Math.min(1, s.painted / s.totalPaint));
+    r.canFill.setAttribute('y', (-87 - lvl).toFixed(2));
+    r.canFill.setAttribute('height', lvl.toFixed(2));
+    // body rises slightly each step; damped while the roller is down so it keeps contact
+    const bob = -Math.abs(Math.sin(s.phase)) * 1.6 * s.amp * (1 - 0.8 * s.armDown);
+    s.bob = bob;
+    r.body.setAttribute('transform', `translate(0,${bob.toFixed(2)})`);
+
+    r.legs.forEach(leg => {
+      const h = GO2.hips[leg.hip];
+      const shift = leg.far ? 4 : 0;
+      const hx = h[0] + shift, hy = h[1] + bob - (leg.far ? 2 : 0);
+      const off = footOffset(s.phase + leg.off, s.amp);
+      const fx = h[0] + 3 + shift + off.x, fy = off.y - (leg.far ? 2 : 0);
+      const k = solveIK(hx, hy, fx, fy, GO2.thigh, GO2.calf, 1);
+      leg.thigh.setAttribute('points', quadPts(hx, hy, k.mx, k.my, 17, 9));
+      leg.stripe.setAttribute('points', quadPts(hx, hy, k.mx, k.my, 6, 3));
+      leg.calf.setAttribute('points', quadPts(k.mx, k.my, k.ex, k.ey, 6.5, 4));
+      setCircle(leg.hipCap, hx, hy);
+      setCircle(leg.hipHub, hx, hy);
+      setCircle(leg.knee, k.mx, k.my);
+      setCircle(leg.foot, k.ex, k.ey);
+    });
+
+    const sx = GO2.shoulder[0], sy = GO2.shoulder[1] + bob;
+    const t = s.armDown;
+    const tx = GO2.rollerUp[0] + (GO2.rollerDown[0] - GO2.rollerUp[0]) * t;
+    const ty = GO2.rollerUp[1] + (GO2.rollerDown[1] - GO2.rollerUp[1]) * t;
+    const a = solveIK(sx, sy, tx, ty, GO2.armA, GO2.armB, -1);
+    r.linkA.setAttribute('points', quadPts(sx, sy, a.mx, a.my, 10, 8));
+    r.linkB.setAttribute('points', quadPts(a.mx, a.my, a.ex, a.ey, 8, 6));
+    setLine(r.linkAHi, sx + (a.mx - sx) * 0.15, sy + (a.my - sy) * 0.15 - 2, sx + (a.mx - sx) * 0.85, sy + (a.my - sy) * 0.85 - 2);
+    setLine(r.linkBHi, a.mx + (a.ex - a.mx) * 0.15, a.my + (a.ey - a.my) * 0.15 - 1.5, a.mx + (a.ex - a.mx) * 0.7, a.my + (a.ey - a.my) * 0.7 - 1.5);
+    r.shoulderJ.setAttribute('cy', sy.toFixed(2));
+    r.shoulderHub.setAttribute('cy', sy.toFixed(2));
+    setCircle(r.elbowJ, a.mx, a.my);
+    setCircle(r.elbowHub, a.mx, a.my);
+    setCircle(r.roller, a.ex, a.ey);
+    setCircle(r.rollerCore, a.ex, a.ey);
+    r.spinner.setAttribute('transform', `translate(${a.ex.toFixed(2)},${a.ey.toFixed(2)}) rotate(${(s.rollerAngle % 360).toFixed(1)})`);
+    r.hose.setAttribute('d', `M-120,${(-100 + bob).toFixed(2)} Q-110,${(-110 + bob).toFixed(2)} ${(sx - 4).toFixed(2)},${(sy - 7).toFixed(2)} L${(a.mx).toFixed(2)},${(a.my - 6).toFixed(2)} L${(a.ex - 5).toFixed(2)},${(a.ey - 8).toFixed(2)}`);
+  }
+
+  // ---- passing traffic in the aisle ----
+  function createCar(tint){
+    // side view sedan facing +x: long bonnet at the front, short boot at the back
+    const g = svgEl('g', {});
+    const p = (d, fill, sw) => svgEl('path', { d, fill, stroke: MS_INK, 'stroke-width': sw, 'stroke-linejoin': 'round' });
+    g.appendChild(svgEl('ellipse', { cx: 0, cy: 1, rx: 64, ry: 3.5, fill: MS_INK, opacity: '0.1' }));
+    g.appendChild(p('M-64,-14 L-63,-26 Q-62,-30 -57,-31 L-42,-32 L-28,-48 Q-25,-51 -19,-51 L8,-51 Q14,-51 18,-47 L32,-33 L56,-30 Q64,-28 65,-21 L66,-14 Q66,-9 61,-9 L-60,-9 Q-64,-9 -64,-14 Z', tint, 2.6));
+    g.appendChild(p('M-36,-33 L-25,-46 Q-23,-48 -19,-48 L-10,-48 L-10,-33 Z', '#E7E8EE', 1.8));
+    g.appendChild(p('M-6,-48 L7,-48 Q11,-48 14,-45 L26,-33 L-6,-33 Z', '#E7E8EE', 1.8));
+    g.appendChild(svgEl('path', { d: 'M-8,-33 L-8,-12 M-22,-27 L-15,-27 M2,-27 L9,-27 M32,-33 L56,-30', fill: 'none', stroke: MS_INK, 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
+    g.appendChild(p('M58,-26 L65,-24 L65,-20 L58,-20 Z', '#FFE08A', 1.4));
+    g.appendChild(p('M-64,-27 L-59,-27 L-59,-21 L-64,-21 Z', MARSHAL_RED, 1.4));
+    const wheels = [-40, 42].map(wx => {
+      const w = svgEl('g', {});
+      w.appendChild(svgEl('circle', { cx: wx, cy: -11, r: 11, fill: '#2A2A33', stroke: MS_INK, 'stroke-width': 2 }));
+      w.appendChild(svgEl('circle', { cx: wx, cy: -11, r: 6, fill: '#FFFFFF', stroke: MS_INK, 'stroke-width': 1.4 }));
+      const sp = svgEl('path', { d: 'M-5,0 L5,0 M0,-5 L0,5', stroke: MS_INK, 'stroke-width': 1.4 });
+      w.appendChild(sp);
+      g.appendChild(w);
+      return { sp, cx: wx, cy: -11, r: 11 };
+    });
+    return { g, wheels };
+  }
+
+  function createMotorbike(tint){
+    // side view motorbike facing +x with a helmeted rider; some carry a delivery box
+    const g = svgEl('g', {});
+    const shape = (d, fill, sw) => svgEl('path', { d, fill, stroke: MS_INK, 'stroke-width': sw, 'stroke-linejoin': 'round' });
+    const line = (d, w, col) => svgEl('path', { d, fill: 'none', stroke: col || MS_INK, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const jackets = ['#2F3A4F', '#B8433A', '#2E7D5B', '#D9821E', '#4B5BA8'];
+    const jacket = jackets[Math.floor(Math.random() * jackets.length)];
+    const helmet = Math.random() < 0.5 ? '#FFFFFF' : '#2A2A33';
+    const hasBox = Math.random() < 0.65;
+
+    g.appendChild(svgEl('ellipse', { cx: 0, cy: 1, rx: 42, ry: 3.2, fill: MS_INK, opacity: '0.1' }));
+    // exhaust, swingarm and front fork sit behind the bodywork
+    g.appendChild(line('M-4,-15 L-31,-18', 5, MS_INK));
+    g.appendChild(line('M-4,-15 L-31,-18', 2.6, '#A9AEB6'));
+    g.appendChild(line('M-28,-11.5 L-4,-17', 3.4));
+    g.appendChild(line('M30,-11.5 L21,-40', 3.6));
+    // engine, then the main bodywork from tail to front fairing
+    g.appendChild(shape('M-9,-21 L10,-22 L8,-12 L-6,-11 Z', '#8A8F99', 1.8));
+    g.appendChild(shape('M-38,-28 L-14,-33 L4,-33 L14,-40 L25,-38 L31,-28 L21,-22 L-4,-19 L-25,-21 Z', tint, 2.2));
+    g.appendChild(shape('M-31,-30 L-6,-36 L5,-36 L3,-32 L-29,-27 Z', '#2A2A33', 1.4));
+    g.appendChild(shape('M27,-36 L33,-33 L31,-29 L27,-30 Z', '#FFE08A', 1.3));
+    g.appendChild(shape('M-38,-28 L-34,-29 L-34,-25 L-37,-24 Z', MARSHAL_RED, 1.2));
+    if(hasBox){
+      // green square food delivery bag on the back
+      g.appendChild(shape('M-43,-58 L-16,-58 L-16,-31 L-43,-31 Z', '#00B14F', 2.2));
+      g.appendChild(shape('M-43,-58 L-16,-58 L-16,-53 L-43,-53 Z', '#00964A', 1.4));
+      g.appendChild(line('M-39,-48 L-20,-48', 1.6, '#7FE0A8'));
+    }
+
+    // rider: outlined limbs drawn as a dark stroke with a coloured stroke on top
+    const rider = svgEl('g', {});
+    const limb = (d, w, col) => { rider.appendChild(line(d, w + 2.6)); rider.appendChild(line(d, w, col)); };
+    limb('M-8,-37 L8,-31 L4,-16', 5, '#3B4660');
+    limb('M-9,-37 L-3,-58', 9, jacket);
+    limb('M-2,-56 L10,-48 L20,-43', 4.4, jacket);
+    rider.appendChild(svgEl('circle', { cx: 20.5, cy: -42.5, r: 2.4, fill: '#2A2A33' }));
+    rider.appendChild(svgEl('circle', { cx: -1, cy: -67, r: 8.8, fill: helmet, stroke: MS_INK, 'stroke-width': 2.4 }));
+    rider.appendChild(shape('M1,-71 L8.6,-69 L7.6,-62.5 L0.5,-63.5 Z', helmet === '#FFFFFF' ? '#2A2A33' : '#5C6B8A', 1));
+    rider.appendChild(line('M5.5,-69 L7,-68.6', 1.2, '#CFE0FF'));
+    g.appendChild(rider);
+    g.appendChild(line('M17,-43 L25,-41', 3.2));
+
+    const wheels = [-28, 30].map(wx => {
+      const w = svgEl('g', {});
+      w.appendChild(svgEl('circle', { cx: wx, cy: -11.5, r: 11.5, fill: '#2A2A33', stroke: MS_INK, 'stroke-width': 2 }));
+      w.appendChild(svgEl('circle', { cx: wx, cy: -11.5, r: 6, fill: '#FFFFFF', stroke: MS_INK, 'stroke-width': 1.3 }));
+      const sp = svgEl('path', { d: 'M-4.5,0 L4.5,0 M0,-4.5 L0,4.5', stroke: MS_INK, 'stroke-width': 1.3 });
+      w.appendChild(sp);
+      g.appendChild(w);
+      return { sp, cx: wx, cy: -11.5, r: 11.5 };
+    });
+    return { g, wheels, rider };
+  }
+
+  // a fixed mix so motorbikes show up regularly instead of by luck
+  const TRAFFIC_MIX = ['car', 'bike', 'car', 'bike', 'car', 'bike', 'bike', 'car'];
+
+  function spawnVehicle(s){
+    const isBike = TRAFFIC_MIX[s.mixIdx % TRAFFIC_MIX.length] === 'bike';
+    const speed = isBike ? 128 + Math.random() * 22 : 98 + Math.random() * 24;
+    // try a random lane first, then the other one
+    const first = Math.random() < 0.5 ? 'A' : 'B';
+    let lane = null;
+    for(const l of [first, first === 'A' ? 'B' : 'A']){
+      const startX = l === 'A' ? 910 : -150;
+      // never send a faster vehicle in behind a slower one, and keep a gap at the entry
+      const blocked = s.vehicles.some(v => v.lane === l && ((v.speed < speed && v.t < 6) || Math.abs(v.x - startX) < 260));
+      if(!blocked){ lane = l; break; }
+    }
+    if(!lane){ return false; }
+    s.mixIdx++;
+    const dir = lane === 'A' ? -1 : 1;
+    const startX = dir > 0 ? -150 : 910;
+    const tints = ['#FFFFFF', '#E8EEFB', '#FFF3D6', '#EAF6EE', '#F6E9F2'];
+    const tint = tints[Math.floor(Math.random() * tints.length)];
+    const built = isBike ? createMotorbike(tint) : createCar(tint);
+    document.getElementById(lane === 'A' ? 'marshalTrafficA' : 'marshalTrafficB').appendChild(built.g);
+    s.vehicles.push(Object.assign(built, { lane, dir, speed, x: startX, y: lane === 'A' ? ROAD.laneAY : ROAD.laneBY, spin: 0, bike: isBike, t: 0 }));
+    return true;
+  }
+
+  function updateTraffic(s, dt){
+    s.nextSpawnIn -= dt;
+    if(s.nextSpawnIn <= 0){
+      s.nextSpawnIn = spawnVehicle(s) ? 2.6 + Math.random() * 3 : 0.8;
+    }
+    s.vehicles = s.vehicles.filter(v => {
+      v.x += v.dir * v.speed * dt;
+      v.t += dt;
+      v.spin += (v.speed * dt / 11) * 57.3;
+      v.g.setAttribute('transform', `translate(${v.x.toFixed(2)},${v.y}) scale(${v.dir},1)`);
+      v.wheels.forEach(w => w.sp.setAttribute('transform', `translate(${w.cx},${w.cy}) rotate(${(v.spin % 360).toFixed(1)})`));
+      if(v.rider){ v.rider.setAttribute('transform', `translate(0,${(Math.sin(v.t * 9) * 0.6).toFixed(2)})`); }
+      const gone = v.dir > 0 ? v.x > 920 : v.x < -160;
+      if(gone){ v.g.remove(); }
+      return !gone;
+    });
+  }
+
+  // ---- broom riders flying over the road now and then ----
+  function createFlyer(){
+    // side view rider on a broom facing +x; the cloak and scarf flutter as it flies
+    const g = svgEl('g', {});
+    const line = (d, w, col) => svgEl('path', { d, fill: 'none', stroke: col || MS_INK, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const shape = (d, fill, sw) => svgEl('path', { d, fill, stroke: MS_INK, 'stroke-width': sw, 'stroke-linejoin': 'round' });
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const cloakCol = pick(['#2F2A4F', '#1F3B5A', '#5A2338', '#2E4A3A']);
+    const scarfCol = pick(['#3A7BFF', '#E8A33D', '#8E5BD6', '#2FA37A']);
+    const skin = pick(['#F2D2B6', '#D9A47E', '#9C6644']);
+    const hasHat = Math.random() < 0.6;
+
+    // sparkle trail behind the bristles
+    const sparkles = [-62, -78, -94].map((sx, i) => {
+      const st = svgEl('path', { d: `M${sx},${-6 + i * 4} l2,-5 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 Z`, fill: '#F7C948' });
+      g.appendChild(st);
+      return st;
+    });
+    const cloak = shape('', cloakCol, 2);
+    g.appendChild(cloak);
+    const scarf = line('', 4, scarfCol);
+    // broom: bristles, binding and a slightly bent handle
+    g.appendChild(shape('M-34,-3 L-56,-12 L-58,-4 L-57,4 L-54,9 L-34,3 Z', '#D9A75B', 2));
+    g.appendChild(line('M-40,-6 L-55,-9 M-40,0 L-56,0 M-40,3 L-54,6', 1.2, '#9B6B2E'));
+    g.appendChild(shape('M-36,-4.5 L-31,-4.5 L-31,4 L-36,4 Z', '#6B4423', 1.4));
+    g.appendChild(line('M-31,0 Q0,-2 34,-6', 6));
+    g.appendChild(line('M-31,0 Q0,-2 34,-6', 3.4, '#9A6A3C'));
+    // rider: leg tucked under the broom, leaning body, arms gripping the handle
+    const limb = (d, w, col) => { g.appendChild(line(d, w + 2.6)); g.appendChild(line(d, w, col)); };
+    limb('M-8,-3 L4,6 L-4,14', 5, '#3B3F4D');
+    limb('M-8,-4 L2,-26', 10, cloakCol);
+    g.appendChild(scarf);
+    limb('M2,-23 L12,-12 L16,-3', 4.2, cloakCol);
+    g.appendChild(svgEl('circle', { cx: 16, cy: -3, r: 2.6, fill: skin, stroke: MS_INK, 'stroke-width': 1.2 }));
+    g.appendChild(svgEl('circle', { cx: 6, cy: -34, r: 7.5, fill: skin, stroke: MS_INK, 'stroke-width': 2.2 }));
+    g.appendChild(svgEl('circle', { cx: 9.5, cy: -35, r: 1.1, fill: MS_INK }));
+    if(hasHat){
+      g.appendChild(shape('M-6,-38 L18,-41 L17,-38 L-5,-35 Z', '#26222F', 1.4));
+      g.appendChild(shape('M-1,-38 L13,-40 L-6,-58 Z', '#26222F', 1.6));
+    } else {
+      g.appendChild(shape('M-1,-35 Q0,-44 9,-42 Q13,-41 13,-38 Q6,-39 1,-33 Z', '#3A2A1E', 1.4));
+    }
+    return { g, cloak, scarf, sparkles };
+  }
+
+  function spawnFlock(s){
+    // a small group of 2 or 3 riders in a loose staggered formation
+    const count = Math.random() < 0.5 ? 2 : 3;
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    const speed = 175 + Math.random() * 35;
+    const sky = document.getElementById('marshalSky');
+    for(let i = 0; i < count; i++){
+      const f = createFlyer();
+      sky.appendChild(f.g);
+      s.flyers.push(Object.assign(f, {
+        dir, speed,
+        x: (dir > 0 ? -120 : 880) - dir * i * (70 + Math.random() * 30),
+        baseY: ROAD.edgeY + 62 + Math.random() * (ROAD.bottomY - ROAD.edgeY - 90),
+        t: Math.random() * 6
+      }));
+    }
+  }
+
+  function updateFlyers(s, dt){
+    s.nextFlockIn -= dt;
+    if(s.nextFlockIn <= 0 && s.flyers.length === 0){
+      spawnFlock(s);
+      s.nextFlockIn = 14 + Math.random() * 8;
+    }
+    s.flyers = s.flyers.filter(f => {
+      f.x += f.dir * f.speed * dt;
+      f.t += dt;
+      const y = f.baseY + Math.sin(f.t * 2.4) * 7;
+      const tilt = Math.cos(f.t * 2.4) * -3;
+      f.g.setAttribute('transform', `translate(${f.x.toFixed(2)},${y.toFixed(2)}) scale(${f.dir},1) rotate(${tilt.toFixed(2)})`);
+      const w = Math.sin(f.t * 14);
+      f.cloak.setAttribute('d', `M0,-26 L-8,-4 Q-24,${(-2 + w * 3).toFixed(1)} -36,${(-10 + w * 4).toFixed(1)} Q-22,${(-18 - w * 2).toFixed(1)} 0,-26 Z`);
+      f.scarf.setAttribute('d', `M1,-28 Q-10,${(-29 + w * 3).toFixed(1)} -20,${(-26 - w * 3).toFixed(1)}`);
+      f.sparkles.forEach((st, i) => st.setAttribute('opacity', (0.35 + 0.65 * Math.abs(Math.sin(f.t * 6 + i * 1.3))).toFixed(2)));
+      const gone = f.dir > 0 ? f.x > 960 : f.x < -200;
+      if(gone){ f.g.remove(); }
+      return !gone;
+    });
+  }
+
+  // ---- LiDAR lock-on before each repaint ----
+  function lidarWorld(s){
+    return {
+      x: s.pos.x + s.facing * MARSHAL_SCALE * GO2.lidar[0],
+      y: s.pos.y + MARSHAL_SCALE * (GO2.lidar[1] + (s.bob || 0))
+    };
+  }
+
+  function beginMarshalSeg(s, seg){
+    if(seg.type === 'paint'){
+      const line = svgEl('line', { x1: seg.from.x, y1: seg.from.y, x2: seg.from.x, y2: seg.from.y, stroke: MARSHAL_RED, 'stroke-width': 6.5, 'stroke-linecap': 'round' });
+      const sheen = svgEl('line', { x1: seg.from.x, y1: seg.from.y, x2: seg.from.x, y2: seg.from.y, stroke: '#FFFFFF', 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: '0.6' });
+      s.paintGroup.appendChild(line);
+      s.paintGroup.appendChild(sheen);
+      s.activeLine = line;
+      s.activeSheen = sheen;
+    } else if(seg.type === 'scan'){
+      const fx = document.getElementById('marshalFx');
+      const g = svgEl('g', {});
+      const beam = svgEl('line', { stroke: '#3A7BFF', 'stroke-width': 1.6, 'stroke-dasharray': '4 4' });
+      const ring = svgEl('circle', { cx: seg.target.x, cy: seg.target.y, fill: 'none', stroke: '#3A7BFF', 'stroke-width': 2 });
+      const lock = svgEl('circle', { cx: seg.target.x, cy: seg.target.y, r: 3, fill: '#3A7BFF' });
+      [beam, ring, lock].forEach(el => g.appendChild(el));
+      fx.appendChild(g);
+      s.scan = { g, beam, ring, lock };
+    }
+  }
+
+  function endMarshalSeg(s, seg){
+    if(seg.type === 'paint' && s.activeLine){
+      [s.activeLine, s.activeSheen].forEach(el => { el.setAttribute('x2', seg.to.x); el.setAttribute('y2', seg.to.y); });
+      s.drying.push({ el: s.activeSheen, age: 0 });
+      s.activeLine = null;
+      s.activeSheen = null;
+    } else if(seg.type === 'scan' && s.scan){
+      s.scan.g.remove();
+      s.scan = null;
+    } else if(seg.type === 'reset'){
+      s.paintGroup.innerHTML = '';
+      s.paintGroup.style.opacity = '1';
+      s.pos = { x: MARSHAL_CFG.entryX, y: MARSHAL_CFG.entryY };
+      s.facing = -1;
+      s.faceVis = -1;
+      s.painted = 0;
+      s.drying = [];
+    }
+  }
+
+  function marshalFrame(ts){
+    const s = marshalState;
+    if(!s){ return; }
+    // everything runs off a virtual clock, so holding the scene simply makes time pass twice as fast
+    const dt = (s.lastTs === null ? 0 : Math.min(0.05, (ts - s.lastTs) / 1000)) * s.speed;
+    s.lastTs = ts;
+    s.clock += dt * 1000;
+    if(s.segStart === null){ s.segStart = s.clock; beginMarshalSeg(s, s.segs[s.idx]); }
+    const seg = s.segs[s.idx];
+    const t = seg.duration > 0 ? Math.min(1, (s.clock - s.segStart) / seg.duration) : 1;
+    let moving = false;
+
+    if(seg.type === 'move' || seg.type === 'paint'){
+      const e = seg.type === 'move' ? easeInOut(t) : t;
+      const nx = seg.from.x + (seg.to.x - seg.from.x) * e;
+      const ny = seg.from.y + (seg.to.y - seg.from.y) * e;
+      const dist = Math.hypot(nx - s.pos.x, ny - s.pos.y);
+      s.facing = seg.face;
+      // advance the gait by distance travelled so the feet never slide;
+      // stepping runs backwards when the robot reverses while painting
+      const back = (nx - s.pos.x) * s.facing < -0.01 ? -1 : 1;
+      s.phase += back * dist / (4 * 14 * MARSHAL_SCALE) * 2 * Math.PI;
+      if(seg.type === 'paint' && s.activeLine){
+        s.painted += dist;
+        s.rollerAngle += back * dist / (8 * MARSHAL_SCALE) * 57.3;
+        [s.activeLine, s.activeSheen].forEach(el => { el.setAttribute('x2', nx.toFixed(2)); el.setAttribute('y2', ny.toFixed(2)); });
+      }
+      s.pos = { x: nx, y: ny };
+      moving = dist > 0.05;
+    } else if(seg.type === 'turn'){
+      // turn on the spot: the side view squeezes through zero while the feet shuffle
+      if(s.turnFrom === undefined || s.turnFrom === null){ s.turnFrom = s.faceVis; }
+      s.facing = seg.to;
+      s.faceVis = s.turnFrom + (seg.to - s.turnFrom) * easeInOut(t);
+      s.phase += dt * 9;
+      moving = true;
+      if(t >= 1){ s.turnFrom = null; }
+    } else if(seg.type === 'arm'){
+      const e = easeInOut(t);
+      s.armDown = seg.dir === 'down' ? e : 1 - e;
+    } else if(seg.type === 'fade'){
+      s.paintGroup.style.opacity = String(1 - t);
+    } else if(seg.type === 'scan' && s.scan){
+      const src = lidarWorld(s);
+      setLine(s.scan.beam, src.x, src.y, seg.target.x, seg.target.y);
+      s.scan.beam.setAttribute('opacity', String(Math.min(1, t * 4) * (1 - Math.max(0, t - 0.7) / 0.3)));
+      s.scan.ring.setAttribute('r', (5 + 20 * easeInOut(t)).toFixed(2));
+      s.scan.ring.setAttribute('opacity', String(1 - t));
+      s.scan.lock.setAttribute('opacity', String(0.9 * (1 - Math.max(0, t - 0.6) / 0.4)));
+    }
+
+    // blend the legs into a trot when walking and settle them when standing still
+    s.amp += ((moving ? 1 : 0) - s.amp) * 0.15;
+    if(!moving){
+      // finish the current step so the feet land neatly instead of freezing mid air
+      const half = Math.PI;
+      const target = Math.round(s.phase / half) * half;
+      s.phase += (target - s.phase) * 0.15;
+    }
+    if(seg.type !== 'turn'){
+      s.faceVis += (s.facing - s.faceVis) * Math.min(1, dt * 9);
+    }
+    // fresh paint loses its wet shine as it dries
+    s.drying = s.drying.filter(d => {
+      d.age += dt;
+      d.el.setAttribute('opacity', String(Math.max(0, 0.6 * (1 - d.age / 1.6))));
+      if(d.age >= 1.6){ d.el.remove(); return false; }
+      return true;
+    });
+    renderGo2(s);
+    updateTraffic(s, dt);
+    updateFlyers(s, dt);
+
+    if(t >= 1){
+      endMarshalSeg(s, seg);
+      s.idx = (s.idx + 1) % s.segs.length;
+      s.segStart = s.clock;
+      beginMarshalSeg(s, s.segs[s.idx]);
+    }
+    s.rafId = requestAnimationFrame(marshalFrame);
+  }
+
+  function stopMarshal(){
+    if(marshalState){
+      cancelAnimationFrame(marshalState.rafId);
+      marshalState.vehicles.forEach(v => v.g.remove());
+      marshalState.flyers.forEach(f => f.g.remove());
+      marshalState = null;
+    }
+    const hold = document.getElementById('marshalHold');
+    if(hold){ hold.classList.remove('fast'); }
+    ['marshalFx', 'marshalTrafficA', 'marshalTrafficB', 'marshalSky'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el){ el.innerHTML = ''; }
+    });
+  }
+
+  function startMarshal(){
+    stopMarshal();
+    drawMarshalScene();
+    const paintGroup = document.getElementById('marshalPaint');
+    paintGroup.innerHTML = '';
+    paintGroup.style.opacity = '1';
+    const robotLayer = document.getElementById('marshalRobot');
+    robotLayer.innerHTML = '';
+    const robot = createGo2();
+    robotLayer.appendChild(robot.root);
+    marshalState = {
+      segs: buildMarshalSegments(), idx: 0, segStart: null, lastTs: null,
+      pos: { x: MARSHAL_CFG.entryX, y: MARSHAL_CFG.entryY }, facing: -1,
+      phase: 0, amp: 0, armDown: 0, rollerAngle: 0, bob: 0, faceVis: -1, turnFrom: null,
+      painted: 0, totalPaint: marshalMarks().reduce((sum, m) => sum + m.strokes.reduce((a, pts) => a + (pts.length - 1) * MARSHAL_CFG.arm, 0), 0),
+      paintGroup, robot, activeLine: null, activeSheen: null, drying: [], scan: null, rafId: null,
+      vehicles: [], nextSpawnIn: 0.6, mixIdx: 0, flyers: [], nextFlockIn: 5, clock: 0, speed: 1
+    };
+    renderGo2(marshalState);
+    marshalState.rafId = requestAnimationFrame(marshalFrame);
+  }
+
+  // ---- press and hold the MARSHAL scene to play it at 2x ----
+  (function setupMarshalHold(){
+    const el = document.getElementById('marshalHold');
+    if(!el){ return; }
+    const setFast = on => {
+      el.classList.toggle('fast', on);
+      if(marshalState){ marshalState.speed = on ? 2 : 1; }
+    };
+    el.addEventListener('pointerdown', e => { e.preventDefault(); setFast(true); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => setFast(false)));
+    window.addEventListener('blur', () => setFast(false));
+    // stop a long press on phones from opening the copy or save image menu
+    el.addEventListener('contextmenu', e => e.preventDefault());
+  })();
+
+  // ---- open/close control, shared by all demos ----
+  function closeAllDemos(){
+    document.getElementById('demo-clearq').classList.remove('open');
+    document.getElementById('demo-laundry').classList.remove('open');
+    document.getElementById('demo-marshal').classList.remove('open');
+    stopMarshal();
+    if(clearqInterval){ clearInterval(clearqInterval); clearqInterval = null; }
+    if(laundryPersonInterval){ clearInterval(laundryPersonInterval); laundryPersonInterval = null; }
+    machines.forEach(m => { if(m.timeoutId){ clearTimeout(m.timeoutId); m.timeoutId = null; } });
+    document.body.style.overflow = '';
+  }
+
+  // used by the modal's backdrop and close button
+  function closeAllDemosUI(){
+    closeAllDemos();
+    openDemo = null;
+  }
+
+  function toggleDemo(which){
+    const panelIds = { clearq: 'demo-clearq', laundry: 'demo-laundry', marshal: 'demo-marshal' };
+    const panelId = panelIds[which];
+    const panel = document.getElementById(panelId);
+    if(!panel) return;
+    const wasOpen = panel.classList.contains('open');
+    closeAllDemos();
+    if(wasOpen){ openDemo = null; return; }
+    panel.classList.add('open');
+    openDemo = which;
+    document.body.style.overflow = 'hidden';
+    if(which === 'clearq'){
+      initClearQueue();
+      clearqInterval = setInterval(advanceQueue, 2600);
+    } else if(which === 'laundry'){
+      initMachines();
+      laundryPersonInterval = setInterval(laundryTick, 3200);
+    } else {
+      startMarshal();
+    }
+  }
+
+  // Escape key closes whichever demo is open
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && openDemo){ closeAllDemosUI(); }
+  });
+
+  // pause simulations when their panel scrolls out of view, resume when back in view
+  const demoPanelsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const isClearq = entry.target.id === 'demo-clearq';
+      if(isClearq){
+        if(entry.isIntersecting && openDemo === 'clearq' && !clearqInterval){
+          clearqInterval = setInterval(advanceQueue, 2600);
+        } else if(!entry.isIntersecting && clearqInterval){
+          clearInterval(clearqInterval); clearqInterval = null;
+        }
+      } else {
+        if(entry.isIntersecting && openDemo === 'laundry' && !laundryPersonInterval){
+          laundryPersonInterval = setInterval(laundryTick, 3200);
+        } else if(!entry.isIntersecting && laundryPersonInterval){
+          clearInterval(laundryPersonInterval); laundryPersonInterval = null;
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+  demoPanelsObserver.observe(document.getElementById('demo-clearq'));
+  demoPanelsObserver.observe(document.getElementById('demo-laundry'));
+
+  // fun fact — random on each load
+  const facts = [
+    "The first computer mouse, invented in 1964, was made of wood.",
+    "The first 1GB hard drive, released in 1980, weighed over 200kg and cost $40,000.",
+    "The QWERTY keyboard layout was designed to slow typists down and prevent mechanical typewriters from jamming.",
+    "The '@' symbol was chosen for email addresses in 1971 simply because it was the only preposition on the keyboard.",
+    "The first computer bug was an actual moth found trapped in a relay in 1947.",
+    "Wi-Fi doesn't stand for anything; it was invented purely as a catchy brand name.",
+    "The first webcam was built to monitor a coffee pot at Cambridge University.",
+    "More people in the world have access to a mobile phone than to a working toilet.",
+    "The term 'debugging' predates computers; it was used in engineering long before software existed.",
+    "Singapore has one of the highest smartphone penetration rates in the world, at over 90%."
+  ];
+  document.getElementById('fact-text').textContent = facts[Math.floor(Math.random() * facts.length)];
+
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  const heroContent = document.getElementById('hero-content');
+  const progressBar = document.getElementById('scroll-progress');
+  const heroHeight = document.querySelector('.hero').offsetHeight;
+
+  window.addEventListener('scroll', () => {
+    // nav solid background
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+
+    // scroll progress bar
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (window.scrollY / docHeight) * 100;
+    progressBar.style.width = pct + '%';
+
+    // hero parallax fade/scale as user scrolls past it
+    const progress = Math.min(window.scrollY / heroHeight, 1);
+    heroContent.style.transform = `translateY(${progress * 50}px) scale(${1 - progress * 0.06})`;
+    heroContent.style.opacity = 1 - progress * 1.3;
+  });
+
+  // active row spotlight — highlights whichever row sits in the center band of the viewport
+  const spotlightRows = document.querySelectorAll('.num-row, .why-row');
+  const spotlightObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('active'); }
+      else{ entry.target.classList.remove('active'); }
+    });
+  }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+  spotlightRows.forEach(row => spotlightObserver.observe(row));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
